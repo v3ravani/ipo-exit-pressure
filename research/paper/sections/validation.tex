@@ -1,0 +1,13 @@
+\section{Validation Framework}
+
+Following the three-layer validation protocol established during Phase~0 feasibility assessment, we test predictive value, parameter stability, and counterfactual behaviour without future-IPO look-ahead leakage:
+
+\begin{itemize}
+  \item \textbf{Layer A — Out-of-Sample Leave-One-IPO-Out Cross-Validation (LOOCV):} Each firm $i \in \{1,\dots,20\}$ is held out completely while estimating $\hat{\beta}_m$, $\hat{\beta}_s$, $\hat{\lambda}_0$, $\hat{\lambda}_1$, and $\hat{\theta}$ strictly on the remaining 19 IPOs, then evaluating daily return forecasts on firm $i$ ($N=10,996$ out-of-sample firm-session predictions) against a market-and-sector-only benchmark.
+  \item \textbf{Layer B — Chronological Cohort Parameter Stability:} Re-estimates structural coefficients independently on early-listed issues ($N=6,246$ observations) versus late-listed issues ($N=4,730$ observations) to examine whether liquidity-amplified price-impact sensitivity persists across shifting Indian market breadth.
+  \item \textbf{Layer C --- Directional Sensitivity \& Seasoned Placebo Checks:} Verifies monotonic scenario response under symmetric $-50\%$ versus $+50\%$ pressure perturbations and tests whether running the counterfactual operator inside seasoned trading windows ($t \ge 150$, where $Q^{\text{SEBI}}_{i,t} \approx 0$) produces exact zero price divergence (0.00\% placebo deviation).
+\end{itemize}
+
+\input{tables/tab5_validation_three_layer}
+
+As summarised in Table~\ref{tab:validation_layers}, three honest empirical findings emerge from validation: (1)~In Layer~A LOOCV, adding predetermined exit-pressure terms achieves marginally higher out-of-sample directional accuracy (64.23\% vs.\ 64.17\%) while slightly increasing full-sample daily RMSE (247.93 vs.\ 247.58 bps) because structural pressure varies mainly during Week-1 and anchor-unlock bursts rather than across quiescent secondary sessions. (2)~In Layer~B, the liquidity interaction parameter $\hat{\lambda}_{\text{ILLIQ}}$ exhibits striking stability across cohorts ($+0.5706$ full sample, $+0.5957$ early cohort, $+0.6008$ late cohort), indicating consistent microstructure amplification when order flow hits thinner books. (3)~In Layer~C, counterfactual shifts scale symmetrically around baseline ($-2.08\%$ at $-50\%$ pressure vs.\ $+2.12\%$ at $+50\%$ on representative issuer \texttt{INE00H001014}) and collapse identically to 0.00\% during seasoned placebo sessions.

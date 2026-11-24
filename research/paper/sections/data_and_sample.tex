@@ -1,0 +1,27 @@
+\section{Data Sources, Sample Stratification, and Quality Audit}
+
+All primary and secondary-market observations in this study derive strictly from verifiable, archived public records stored with deterministic SHA-256 checksums. Zero synthetic data or unverified cross-sectional fills are introduced anywhere in the estimation pipeline.
+
+\subsection{Primary Exchange and Regulatory Sources}
+\begin{itemize}
+  \item \textbf{NSE Security-Wise Equity \& Deliverable Positions (\texttt{sec\_bhavdata\_full}):} Across 737 NSE trading sessions spanning November 29, 2023 through November 24, 2026, we retrieve full daily open, high, low, close, last, previous-close, VWAP, traded quantity, turnover (INR), trade count, deliverable quantity (\texttt{DELIV\_QTY}), and delivery percentage (\texttt{DELIV\_PER}).
+  \item \textbf{NSE Benchmark \& Sectoral Indices (\texttt{ind\_close\_all}):} Daily closing levels for Nifty~500 and matched sectoral indices (Nifty IT, Nifty Financial Services, Nifty Energy, Nifty FMCG, Nifty Auto, Nifty Infrastructure, Nifty Pharma, and Nifty Media) across 736 matched index archives.
+  \item \textbf{Primary Offer \& Corporate-Action Records:} Offer size, fresh-vs.-OFS split, price band, issue price, and category subscription ratios (QIB, NII, Retail, Total) are cross-verified across NSE IPO directories, Chittorgarh primary-issue filings, and Groww structured RHP summaries, with Day-0 NSE \texttt{PREV\_CLOSE} reconciled against the verified issue price. Corporate splits and bonus issues are verified via Yahoo Finance corporate-action logs and adjusted continuously via factor recursion.
+  \item \textbf{SEBI DEPA Benchmarks:} Allottee holding-period exit distributions are calibrated exclusively to SEBI~\cite{sebi2024} (Week-1 non-anchor flipping across 144 IPOs) and SEBI~\cite{sebi2026} (staggered $T+30$, $T+90$, $T+180$, and $T+365$ anchor exits across 242 IPOs).
+\end{itemize}
+
+\subsection{Universe Screening and Stratified Sample}
+Applying sequential filters across official NSE equity-master and Screener/Chittorgarh IPO directories yields 302 eligible post-April 2022 mainboard IPOs (excluding SME/EMERGE listings, ETFs, REITs/InvITs, debt issuances, and listings prior to the April 2022 NII lottery/anchor regime). From this eligible population, we construct a stratified 20-company cohort ($11,016$ daily firm-session observations) explicitly balanced across listing-outcome strata (strong pops $>+30\%$, moderate gains $+5\%$ to $+30\%$, flat/near-issue $-5\%$ to $+5\%$, and listing discounts), issue-size tiers (INR~254~Cr to INR~27,859~Cr), ICDR regulatory routes (15~Reg~6(1) profitability issuers and 5~Reg~6(2) alternate-route issuers), and nine industry sectors. Table~\ref{tab:sample_overview} reports the full 20-company sample, and Table~\ref{tab:var_summary} summarises cross-sectional and daily panel distributions.
+
+\subsection{Data Completeness and Quality Controls}
+Automated validation checks verify 100.0\% trading-session completeness against the realised Nifty~50 trading calendar (\texttt{0} OHLC internal consistency violations across all $11,016$ firm-sessions). Consistent with exchange surveillance regulations, trade-to-trade (T2T) settlement windows produced zero valid \texttt{DELIV\_QTY} rows for two sub-periods---\texttt{LAXMIINDIA} (67 sessions) and \texttt{OLAELEC} (57 sessions)---which are retained transparently as missing delivery observations (\texttt{null}) rather than imputed.
+
+\input{tables/tab1_sample_overview}
+\input{tables/tab2_variable_summary}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_listing_distribution.pdf}
+\caption{Distribution of verified Issue-to-Open Listing Gains across the 20 stratified mainboard IPOs, ranging from +140.00\% (\texttt{TATATECH}) to -13.19\% (\texttt{RKSWAMY}).}
+\label{fig:listing_dist}
+\end{figure*}

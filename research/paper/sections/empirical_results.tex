@@ -1,0 +1,41 @@
+\section{Empirical Results}
+
+\subsection{Aftermarket Return Trajectories \& Distribution Skewness}
+Across our 20-company sample, issue-to-open listing gains display right-skewness (median $+6.64\%$, mean $+29.86\%$). Secondary-market buy-and-hold performance from Day-0 close exhibits an even sharper divergence between mean and median trajectories (Figure~\ref{fig:aftermarket_traj}), consistent with Barber and Lyon~\cite{barber1997}: while outliers such as \texttt{IREDA} ($+322.58\%$ at 180d) and \texttt{DOMS} ($+110.94\%$ at 180d) pull equal-weighted averages higher, 10 of 20 listings underperform Nifty~500 over 90 trading sessions (median 90d BHAR $+1.24\%$; median 30d BHAR $+2.33\%$). Checking calendar-time portfolios per Fama~\cite{fama1998} across $N=37$ active calendar months confirms no statistically significant net aftermarket alpha (EW $+0.95\%$/mo, $t=0.83$, $p=0.410$; VW $+0.60\%$/mo, $t=0.55$, $p=0.585$; Table~\ref{tab:hyp_tests}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_aftermarket_trajectories.pdf}
+\caption{Median vs.\ equal-weighted mean aftermarket cumulative return from Day-0 close against matched Nifty~500 benchmarks (Sessions 0--180).}
+\label{fig:aftermarket_traj}
+\end{figure}
+
+\subsection{Hypothesis H1: Disposition Turnover \& 90-Session BHAR}
+Dividing the sample at the 20\% SEBI~\cite{sebi2024} return threshold contrasts 7 strong-listing-gain IPOs against 13 lower-gain or discount IPOs. Strong-gain listings record substantially higher median Week-1 abnormal turnover ($29.96\times$ vs.\ $23.52\times$, Mann--Whitney $p=0.1053$) alongside lower median 90-session market BHAR ($-1.95\%$ vs.\ $+2.73\%$, $p=0.877$). In cross-sectional HC3 OLS regressions ($N=20$, Table~\ref{tab:hyp_tests}), larger issue size associates negatively with Week-1 float rotation ($\hat{\beta}=-13.17$, $p=0.286$) and OFS share carries a negative point estimate on 90d BHAR ($\hat{\beta}=-6.28$), though small sample size ($N=20$) limits statistical power ($R^2 = 0.047$ for 90d BHAR).
+
+\subsection{Hypotheses H2 \& H3: Panel Price Impact and Reversal Dynamics}
+Figure~\ref{fig:pressure_turnover} contrasts the predetermined two-wave SEBI proxy $Q^{\text{SEBI}}_{i,t}$ against observed median abnormal float turnover across sessions 0--95, showing sharp co-movement in opening week ($25\times$--$50\times$ abnormal rotation) followed by distinct secondary volume bumps near lock-in expiries.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_selling_pressure_turnover.pdf}
+\caption{Mean SEBI-calibrated exit-pressure proxy $Q^{\text{SEBI}}_{i,t}$ (\% tradable float) vs.\ observed median abnormal turnover ($\times$) across Sessions 0--95.}
+\label{fig:pressure_turnover}
+\end{figure*}
+
+Table~\ref{tab:h2_regressions} presents firm-fixed-effects daily panel estimates ($N=10,876$ firm-sessions across 20 IPOs, max substantive VIF $=1.27$, Durbin--Watson $\approx 1.99$). In Specification~(1), predetermined $Q^{\text{SEBI}}_{i,t}$ ($-0.2521$, $p=0.559$) and its Amihud illiquidity interaction $Q^{\text{SEBI}}_{i,t} \times \text{ILLIQ}_{i,t-1}$ ($-0.2216$, $p=0.597$) both carry negative theoretical signs; similarly, in Specification~(2), strictly predetermined lagged signed delivery shocks ($t-1$) carry a negative coefficient ($-0.0355$, $p=0.239$). By contrast, Specification~(3) shows how contemporaneous return-signed delivery shocks inflate $R^2$ artificially from 0.164 to 0.458 ($\text{coef} = -1.3837$, $p=2.13\times 10^{-36}$), demonstrating the exact simultaneity pitfall we explicitly avoid in structural forecasting.
+
+Testing Almgren--Chriss~\cite{almgren2001} temporary-versus-permanent price impact in Hypothesis~H3 via distributed lags ($k=0\dots 5$): contemporaneous predetermined pressure exerts a statistically significant downward liquidity impact ($\hat{\beta}_0 = -0.9249$, $t=-2.04$, $p=0.0410$), followed immediately by partial session-$t+1$ liquidity rebound ($\hat{\beta}_1 = +1.6927$, $p=0.0770$). Summing lags $1\dots 5$ yields cumulative reversal of $+0.8823$, leaving a much smaller net permanent effect ($-0.0426$), directly supporting transitory liquidity concessions over pure permanent repricing.
+
+\input{tables/tab3_h1_h2_regressions}
+\input{tables/tab4_h3_h4_h5_results}
+
+\subsection{Hypotheses H4 \& H5: Anchor Lock-In Shocks and ICDR Regimes}
+Event-window tests around bifurcated anchor expiries provide strong evidence on volume shocks (Hypothesis~H4, Figure~\ref{fig:anchor_events}): across 74 firm-sessions in the $T+30$ unlock window, mean abnormal turnover surges to $6.26\times$ (median $2.44\times$) compared to $1.83\times$ (median $1.28\times$) in seasoned placebo windows ($N=171$, Mann--Whitney $p = 5.53\times 10^{-10}$), remaining elevated at $3.16\times$ in the $T+90$ window ($N=89$). Average abnormal returns turn mildly negative across $T+90$ (mean $-0.40\%$, median $-0.63\%$), though daily return dispersion leaves $T+30$ vs.\ placebo abnormal return statistically indistinguishable ($p=0.653$). Finally, contrasting ICDR regimes (Hypothesis~H5), Regulation~6(2) alternate-route issuers ($N=5$: \texttt{MOBIKWIK}, \texttt{BLACKBUCK}, \texttt{SWIGGY}, \texttt{OLAELEC}, \texttt{NIVABUPA}) suffer materially deeper median maximum drawdowns ($-70.54\%$ vs.\ $-45.56\%$) and weaker 180-session median returns ($-19.48\%$ vs.\ $+1.39\%$) than Regulation~6(1) issuers ($N=15$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_anchor_unlock_events.pdf}
+\caption{H4 event comparison contrasting $T+30$ and $T+90$ anchor lock-in unlock windows against seasoned placebo sessions: A.\ Abnormal turnover surge ($p=5.53\times 10^{-10}$); B.\ Daily abnormal returns.}
+\label{fig:anchor_events}
+\end{figure*}

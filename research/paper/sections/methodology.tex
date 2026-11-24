@@ -1,0 +1,42 @@
+\section{Methodology and Mathematical Framework}
+
+\subsection{Observed vs.\ Estimated Variable Discipline}
+A central methodological principle of this study is maintaining an auditable boundary between directly observed exchange quantities and model-estimated exit-pressure proxies. NSE provides exact daily traded shares ($V_{i,t}$), deliverable shares ($D_{i,t}$), and prices, whereas investor-category net sales by retail versus non-retail allottees are confidential depository attributes~\cite{aggarwal2003}. Following Barber and Lyon~\cite{barber1997}, we separate primary-market opening discovery ($\text{LG}_i$) from secondary aftermarket trajectories anchored at Day-0 close ($t=0$):
+\begin{equation}
+  \text{LG}_i = \frac{O_{i,0} - P^{\text{issue}}_i}{P^{\text{issue}}_i}, \qquad r_{i,t} = \frac{P^{\text{adj}}_{i,t}}{P^{\text{adj}}_{i,t-1}} - 1 \quad (t \ge 1),
+\end{equation}
+where $P^{\text{adj}}_{i,t}$ incorporates backward split and bonus adjustment factors while treating ordinary cash dividends separately~\cite{mackinlay1997}. Cumulative abnormal return ($\text{CAR}$) and buy-and-hold abnormal return ($\text{BHAR}$) over trading-session horizon $H \in \{5, 30, 90, 180, 252\}$ benchmark against matched daily Nifty~500 returns ($r_{m,t}$) and issuer sector indices ($r_{s,t}$):
+\begin{equation}
+  \text{BHAR}_{i,H} = \prod_{t=1}^{H} (1 + r_{i,t}) - \prod_{t=1}^{H} (1 + r_{m,t}).
+\end{equation}
+
+\subsection{Liquidity, Abnormal Turnover, and Float Dynamics}
+Free-float tradable shares $F_{i,t}$ are dynamically tracked from Day-0 non-promoter/non-anchor shares, adding 50\% of anchor allocation after $T+30$ calendar days ($\approx$ session 21) and the remaining 50\% after $T+90$ calendar days ($\approx$ session 63) per SEBI~\cite{sebi2026}. Daily illiquidity follows Amihud~\cite{amihud2002} scaled per INR crore of turnover:
+\begin{equation}
+  \text{ILLIQ}_{i,t} = \frac{|r_{i,t}|}{\text{Turnover}_{i,t} / 10^7},
+\end{equation}
+lagged via 20-session trailing medians ($\text{ILLIQ}_{i,t-1}$) in return regressions to prevent look-ahead bias. Abnormal turnover compares daily float rotation ($\text{TurnoverToFloat}_{i,t} = V^{\text{eq}}_{i,t} / F_{i,t}$) to each firm's seasoned steady-state median ($t \ge 120$).
+
+\subsection{Exit-Pressure Proxies}
+To measure supply pressure without committing return-sign simultaneity, we construct two distinct proxies:
+\begin{enumerate}
+  \item \textbf{Predetermined SEBI-Calibrated Exit Pressure ($Q^{\text{SEBI}}_{i,t}$):} Combines (a) Wave-1 Week-1 ($t \in \{0,\dots,4\}$) return-conditioned retail and NII allotment shares released according to SEBI~\cite{sebi2024} return-tier exit propensities (38.8\% if $\text{LG} \le 0\%$, 46.8\% if $0\% < \text{LG} \le 20\%$, and 67.6\% if $\text{LG} > 20\%$ for retail, plus 25\% NII post-2022 exit baseline) distributed along a front-loaded Week-1 decay kernel $\{0.45, 0.25, 0.14, 0.09, 0.07\}$, and (b) Wave-2 staggered institutional anchor unlock shocks across sessions surrounding $T+30$ and $T+90$ scaled by SEBI's~\cite{sebi2026} incremental lock-in exit differentials ($3.2\%$ at $T+30$ and $14.1\%$ net marginal shift by $T+90$), divided by tradable float $F_{i,t}$. Because $Q^{\text{SEBI}}_{i,t}$ uses only Day-0/ex-ante allocation parameters, it is predetermined with respect to daily secondary innovations $t \ge 1$.
+  \item \textbf{Signed Abnormal Delivery Shock ($Q^{\text{Deliv}}_{i,t}$):} Defined as $(D_{i,t} / D^{\text{steady}}_i - 1) \cdot (-\text{sign}(r_{i,t}))$. We evaluate strictly the lagged variant $Q^{\text{Deliv}}_{i,t-1}$ as a predetermined microstructure supply pressure indicator, while reporting the contemporaneous specification strictly flagged for return-sign simultaneity~\cite{chordia2002}.
+\end{enumerate}
+
+\subsection{Price-Impact and Counterfactual Simulation Model}
+Our primary pooled firm-fixed-effects microstructure specification links daily post-listing returns to market/sector factors, liquidity-interacted exit pressure, and lagged pressure reversal~\cite{kyle1985,almgren2001}:
+\begin{equation}
+\begin{aligned}
+  r_{i,t} &= \alpha_i + \beta_m r_{m,t} + \beta_s (r_{s,t} - r_{m,t}) \\
+  &\quad - \bigl(\lambda_0 + \lambda_1 \text{ILLIQ}_{i,t-1}\bigr) Q^{\text{SEBI}}_{i,t} + \theta Q^{\text{SEBI}}_{i,t-1} + \varepsilon_{i,t},
+\end{aligned}
+\end{equation}
+with standard errors clustered by firm. Holding each issuer's historical residual series $\hat{\varepsilon}_{i,t}$ and factor realisations fixed, counterfactual scenarios replace historical $Q^{\text{SEBI}}_{i,t}$ with scenario supply path $Q^{\text{CF}}_{i,t} = m \cdot Q^{\text{SEBI}}_{i,t}$ (scaled across user-chosen intensity multiplier $m \in [0, 2.5]$, active duration, and liquidity multiplier $\ell$) starting at $P^{\text{CF}}_{i,0} = P^{\text{adj}}_{i,0}$:
+\begin{equation}
+\begin{aligned}
+  \Delta r^{\text{CF}}_{i,t} &= -\bigl(\hat{\lambda}_0 + \ell \hat{\lambda}_1 \text{ILLIQ}_{i,t-1}\bigr)\bigl(Q^{\text{CF}}_{i,t} - Q^{\text{SEBI}}_{i,t}\bigr) \\
+  &\quad + \hat{\theta}\bigl(Q^{\text{CF}}_{i,t-1} - Q^{\text{SEBI}}_{i,t-1}\bigr).
+\end{aligned}
+\end{equation}
+Uncertainty bands (90\% confidence intervals across $B=300$ draws) preserve serial dependence in volatility and order flow using the stationary block bootstrap of Politis and Romano~\cite{politis1994} with geometric block length $p=0.10$ (expected block $\approx 10$ sessions), anchored cleanly via seeded determinism for every saved \texttt{run\_id}. As emphasised throughout, no pre-IPO synthetic control~\cite{abadie2010} exists; counterfactual paths represent conditional structural projections rather than observed historical realizations.

@@ -1,0 +1,86 @@
+% Preamble matching Algorithmic_Dependency_India.pdf visual identity with academic refinements
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{geometry}
+\usepackage[explicit]{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=TealAccent,citecolor=TealAccent,urlcolor=TealAccent]{hyperref}
+
+\geometry{
+  a4paper,
+  top=18mm,
+  bottom=18mm,
+  left=15mm,
+  right=15mm,
+  columnsep=6mm
+}
+
+% Extracted Palette from Reference PDF + PRD Light-Theme Tokens
+\definecolor{TealAccent}{HTML}{145C59}
+\definecolor{ForestAccent}{HTML}{315B48}
+\definecolor{LightBand}{HTML}{E9EFED}
+\definecolor{CharcoalText}{HTML}{292D2C}
+\definecolor{MutedText}{HTML}{747B75}
+\definecolor{RuleGrey}{HTML}{D8DBD4}
+\definecolor{PositiveGreen}{HTML}{28734F}
+\definecolor{NegativeRed}{HTML}{B34A45}
+
+\color{CharcoalText}
+
+% Typography & spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt}
+
+% Section banners inspired by the reference PDF's teal header bars without wrapping prose in boxes
+\newcommand{\sectionbanner}[1]{%
+  \colorbox{TealAccent}{\parbox{\dimexpr\columnwidth-2\fboxsep\relax}{\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{white}\MakeUppercase{\thesection.\ #1}}}%
+}
+\newcommand{\sectionbannerstar}[1]{%
+  \colorbox{TealAccent}{\parbox{\dimexpr\columnwidth-2\fboxsep\relax}{\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{white}\MakeUppercase{#1}}}%
+}
+\titleformat{\section}
+  {\normalfont}
+  {}{0pt}
+  {\sectionbanner{#1}}
+\titleformat{name=\section,numberless}
+  {\normalfont}
+  {}{0pt}
+  {\sectionbannerstar{#1}}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{TealAccent}}
+  {\thesubsection}{0.5em}{#1}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% Running header & footer
+\setlength{\headheight}{19pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{MutedText}Beyond Listing-Day Gains: Indian Mainboard IPO Exit Pressure}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont\color{MutedText}Working Empirical Manuscript}
+\fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\color{MutedText}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGrey}\leaders\hrule height \headrulewidth\hfill}}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=TealAccent},
+  justification=raggedright,
+  singlelinecheck=false
+}

@@ -1,0 +1,51 @@
+\documentclass[10pt,twocolumn]{article}
+
+\input{preamble}
+
+\begin{document}
+
+% Header & Abstract banner spanning both columns, echoing Algorithmic_Dependency_India.pdf
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \begin{flushleft}
+      \colorbox{LightBand}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{
+        \vspace{4pt}
+        {\sffamily\bfseries\fontsize{8}{10}\selectfont\color{TealAccent} EMPIRICAL INDIAN CAPITAL MARKETS RESEARCH \hfill DATASET v1.0.0-real-nse $\cdot$ MODEL v1.0.0-pooled-liq} \\[4pt]
+        {\sffamily\bfseries\fontsize{16}{20}\selectfont\color{CharcoalText} Beyond Listing-Day Gains: Retail IPO Selling Behaviour and Long-Term Stock Performance in India} \\[6pt]
+        {\sffamily\fontsize{9.5}{12}\selectfont\color{MutedText} \textbf{Viraj Ravani} \quad|\quad Department / Independent Research Monograph \quad|\quad November 2026}
+        \vspace{4pt}
+      }}
+    \end{flushleft}
+
+    \vspace{4pt}
+    \begin{quote}
+      \small
+      \textbf{\color{TealAccent}Abstract:} This study investigates the relationship between listing-day gains, post-listing investor exit pressure, market liquidity, and medium-to-long-run stock performance across Indian mainboard Initial Public Offerings (IPOs) under SEBI's unified post-April 2022 regulatory framework. Because issuer-level PAN depository selling flows are confidential, we integrate verified daily NSE equity and deliverable-position archives across a stratified 20-company sample ($11,016$ daily firm-sessions screened from 302 eligible mainboard issues) with SEBI DEPA regulatory benchmarks on Week-1 retail/NII flipping (2024) and staggered $T+30$/$T+90$ anchor lock-in exits (2026). We find pronounced aftermarket return skewness (median listing gain $+6.64\%$ vs.\ mean $+29.86\%$; 10 of 20 IPOs underperforming Nifty~500 over 90 sessions), elevated Week-1 abnormal turnover in high-gain IPOs ($29.96\times$ vs.\ $23.52\times$), and dramatic abnormal turnover surges around $T+30$ anchor unlock windows ($6.26\times$ vs.\ $1.83\times$ seasoned placebo, $p = 5.53\times 10^{-10}$). Distributed-lag panel regressions reveal statistically significant contemporaneous exit-pressure concessions ($\hat{\beta}_0 = -0.9249$, $p=0.041$) followed by lag-1 reversal ($+1.6927$, $p=0.077$), alongside consistent Amihud illiquidity amplification ($\hat{\lambda}_{\text{ILLIQ}} \approx 0.57$--$0.60$) across cohorts. Conditional counterfactual scenarios with stationary block bootstrap bands quantify how thinner books transmit selling waves into transitory price dislocations.
+    \end{quote}
+    \vspace{6pt}
+  \end{@twocolumnfalse}
+]
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/literature_review}
+\input{sections/research_gap}
+\input{sections/hypotheses}
+\input{sections/data_and_sample}
+\input{sections/methodology}
+\input{sections/validation}
+\input{sections/empirical_results}
+\input{sections/counterfactual_results}
+\input{sections/platform}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\input{sections/appendix}
+
+\end{document}

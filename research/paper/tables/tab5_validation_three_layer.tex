@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Three-Layer Model Validation Diagnostics (LOOCV, Cohort Stability, and Placebo)}
+\label{tab:validation_layers}
+\scriptsize
+\begin{tabular}{llrr}
+\toprule
+\textbf{Layer} & \textbf{Metric / Specification} & \textbf{Baseline / Full} & \textbf{Structural / Subsample} \\
+\midrule
+Layer A (LOOCV) & Out-of-Sample MAE (bps, N=10,996) & 169.16 & 169.34 \\
+Layer A (LOOCV) & Out-of-Sample RMSE (bps) & 247.58 & 247.93 \\
+Layer A (LOOCV) & Directional Accuracy (\%) & 64.17\% & 64.23\% \\
+Layer B (Stability) & $\lambda_0$ (Full vs Early/Late Cohort) & -0.1391 & -0.2016 / 0.0596 \\
+Layer B (Stability) & $\lambda_{\text{ILLIQ}}$ (Full vs Early/Late Cohort) & 0.5706 & 0.5957 / 0.6008 \\
+Layer C (Robustness) & $-50\%$ vs $+50\%$ Terminal Price Diff & -2.08\% & +2.12\% \\
+Layer C (Placebo) & Seasoned Window ($t\ge 150$) Placebo Diff & \multicolumn{2}{r}{0.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}

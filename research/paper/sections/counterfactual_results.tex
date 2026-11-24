@@ -1,0 +1,14 @@
+\section{Counterfactual Scenarios and Sensitivity Analysis}
+
+Using the validated \texttt{pooled\_liquidity\_interacted} structural parameters ($\hat{\lambda}_0 = -0.1391$, $\hat{\lambda}_{\text{ILLIQ}} = +0.5706$, $\hat{\theta}_{\text{rev}} = +0.0586$, $\hat{\sigma}_\varepsilon = 0.02474$, estimated over $N=10,976$ firm-sessions), we compute counterfactual trajectories over 90 post-listing sessions for every sample firm. Importantly, counterfactual estimates hold secondary-market idiosyncratic shocks fixed while varying the deterministic exit-pressure sequence $Q^{\text{CF}}_{i,t}$.
+
+Figure~\ref{fig:cf_showcase} illustrates counterfactual valuation envelopes for two contrasting archetypes: \texttt{TATATECH} (a pure-OFS Reg~6(1) IT issue with a $+140.00\%$ listing pop and $69.43\times$ subscription) and \texttt{IREDA} (a PSU hybrid Reg~6(1) green-finance listing at INR~32 issue price and $+56.25\%$ pop that gained $+178.67\%$ over 90 sessions). On \texttt{TATATECH}, halving exit-pressure intensity ($0.5\times$) shifts the 90-session trajectory smoothly ($-3.40\%$ differential relative to observed terminal price INR~1,065.45 because negative $\hat{\lambda}_0$ offsets partial positive $\hat{\lambda}_{\text{ILLIQ}}$ on ultra-liquid sessions, well inside the 90\% Politis--Romano stationary-bootstrap band [INR~901.71, INR~1,125.90]), while raising pressure by $+50\%$ shifts terminal price by $+3.52\%$ (INR~1,102.93).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig5_counterfactual_showcase.pdf}
+\caption{Counterfactual 90-session trajectory showcase comparing Observed adjusted price against Reduced ($-50\%$) and Increased ($+50\%$) exit-pressure scenarios with 90\% stationary-bootstrap confidence ribbons ($B=250$ draws). Conditional model projections; not observed prices.}
+\label{fig:cf_showcase}
+\end{figure*}
+
+Crucially, across less liquid small/mid issues where lagged Amihud $\text{ILLIQ}_{i,t-1}$ exceeds the sign-crossover threshold $|\hat{\lambda}_0|/\hat{\lambda}_{\text{ILLIQ}} \approx 0.244~\%/\text{INR Cr}$, higher selling-pressure scenarios generate strictly negative liquidity-absorption price pressure. Thus, the empirical model naturally captures an asymmetric market-microstructure insight: deep institutional liquidity absorbs early IPO flipping efficiently, whereas shallow order books transmit supply waves into temporary price concessions.

@@ -1,0 +1,27 @@
+\appendix
+\section{Variable Dictionary and Provenance Manifest}
+
+Table~\ref{tab:sample_overview} lists all 20 sample constituents anchored by ISIN and symbol. Core observed versus estimated variable boundaries are summarised below:
+
+\begin{table}[h]
+\centering
+\caption{Audit Mapping of Observed Variables vs.\ Estimated Proxies}
+\label{tab:var_audit}
+\scriptsize
+\begin{tabular}{lll}
+\toprule
+\textbf{Variable} & \textbf{Classification} & \textbf{Primary Source} \\
+\midrule
+Open / High / Low / Close & Observed & NSE \texttt{sec\_bhavdata\_full} \\
+Traded Qty \& Delivery Qty & Observed & NSE \texttt{sec\_bhavdata\_full} \\
+Nifty 500 \& Sector Indices & Observed & NSE \texttt{ind\_close\_all} \\
+Splits \& Bonus Events & Observed & Yahoo Finance / NSE CA \\
+Issue Size / Fresh / OFS / Sub. & Observed & Chittorgarh / Groww RHP \\
+Amihud ILLIQ \& Abn. Turnover & Computed & Derived from observed NSE \\
+$Q^{\text{SEBI}}_{i,t}$ Exit Proxy & Estimated Proxy & SEBI (2024, 2026) + Float \\
+Counterfactual Price Paths & Conditional Sim. & Pooled Panel + Bootstrap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All raw cached CSV/HTML/JSON source files, SHA-256 checksums, company logo verification attributions (17 verified logos plus 3 monogram fallbacks: \texttt{DOMS}, \texttt{INDGN}, \texttt{RKSWAMY}), and data quality warnings are exposed identically through the web platform's Data \& Sources manifest endpoint (\texttt{/api/sources}).

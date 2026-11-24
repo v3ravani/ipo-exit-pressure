@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{H2 Panel Fixed-Effects Regressions of Daily Post-Listing Return on Exit-Pressure Proxies}
+\label{tab:h2_regressions}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Regressor (Firm FE, Firm-Clustered SEs)} & \textbf{(1) SEBI Predetermined} & \textbf{(2) Lag-1 Signed Deliv.} & \textbf{(3) Contemp. Deliv. (Flagged)} \\
+\midrule
+$Q^{\text{SEBI}}_{i,t}$ & -0.2521 (0.4317) & --- & --- \\
+$Q^{\text{SEBI}}_{i,t} \times \text{ILLIQ}_{i,t-1}$ & -0.2216 (0.4189) & --- & --- \\
+Signed Deliv. Shock ($t-1$) & --- & -0.0355 (0.0301) & --- \\
+Signed Deliv. Shock ($t$, endog.) & --- & --- & -1.3837$^{***}$ (0.1098) \\
+Nifty 500 Return ($r_{m,t}$) & 1.1933$^{***}$ (0.0718) & 1.1951$^{***}$ (0.0719) & 1.1099$^{***}$ (0.0561) \\
+Sector Spread ($r_{s,t}-r_{m,t}$) & 0.2266$^{***}$ (0.0633) & 0.2275$^{***}$ (0.0633) & 0.1838$^{***}$ (0.0604) \\
+Lagged Amihud ILLIQ & 0.0006 (0.0007) & 0.0006 (0.0007) & 0.0010 (0.0010) \\
+Lagged H-L Range & 0.0003$^{*}$ (0.0002) & 0.0003$^{*}$ (0.0002) & 0.0001 (0.0001) \\
+\midrule
+Observations / Firms & 10,876 / 20 & 10,876 / 20 & 10,876 / 20 \\
+Adjusted $R^2$ & 0.1634 & 0.1636 & 0.4576 \\
+Durbin--Watson & 1.987 & 2.003 & 2.018 \\
+Max Substantive VIF & 1.268 & 1.057 & 1.016 \\
+\bottomrule
+\multicolumn{4}{l}{\tiny Note: Standard errors clustered by firm in parentheses. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$. Model (3) is flagged for return-sign simultaneity.} \\
+\end{tabular}
+\end{table*}

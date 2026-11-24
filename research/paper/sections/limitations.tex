@@ -1,0 +1,10 @@
+\section{Limitations}
+
+We explicitly document five structural limitations so empirical results are interpreted responsibly:
+\begin{enumerate}
+  \item \textbf{Unobservability of Firm-Level PAN Depository Flows:} Individual retail, HNI, and institutional net selling by session is held solely by CDSL/NSDL and SEBI. Consequently, $Q^{\text{SEBI}}_{i,t}$ reflects calibrated expected supply capacity conditioned on Day-0 returns and SEBI aggregate cohorts~\cite{sebi2024,sebi2026} rather than directly observed firm-level retail sales.
+  \item \textbf{Exchange Trade-to-Trade Delivery Gaps:} Two sample stocks experienced temporary exchange surveillance restrictions disabling net delivery reporting (\texttt{LAXMIINDIA}: 67 sessions; \texttt{OLAELEC}: 57 sessions). These sessions are faithfully preserved as missing values (\texttt{null}) rather than imputed.
+  \item \textbf{Small Cross-Sectional Power ($N=20$):} While daily panel regressions draw on $10,876$ firm-sessions, pure cross-sectional offer-level tests (H1 BHAR regressions) possess low degrees of freedom and wide HC3 standard errors; future expansion across all 302 screened issues will sharpen cross-sectional precision.
+  \item \textbf{Post-April 2022 Scope \& SME Exclusion:} Findings apply specifically to Indian mainboard listings under the bifurcated lock-in and lottery-NII regime and do not generalise to NSE EMERGE/BSE SME micro-caps~\cite{arora2021}.
+  \item \textbf{Conditional Nature of Counterfactuals:} Simulated paths vary estimated supply pressure while holding underlying idiosyncratic return shocks and order-book equilibrium policy responses constant; they represent structured stress scenarios rather than structural general-equilibrium forecasts.
+\end{enumerate}

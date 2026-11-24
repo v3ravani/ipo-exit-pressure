@@ -1,0 +1,9 @@
+\section{Software Architecture and Interactive Simulation Platform}
+
+To ensure empirical reproducibility and transparent exploration beyond static tables, the entire research workflow is implemented as an end-to-end deterministic platform:
+
+\begin{itemize}
+  \item \textbf{Relational Data \& Provenance Store (SQLite / SQLAlchemy):} Sixteen normalised entities capture immutable company identifiers (ISIN, historical symbols), verified offer metadata, category allocation and subscription schedules, split/bonus actions, daily prices and deliverable quantities, benchmark indices, panel proxies, estimated model parameters, and persisted counterfactual simulation runs linked to source checksum manifests.
+  \item \textbf{Computational Backend (FastAPI):} Owns every return, BHAR, Amihud illiquidity, proxy calibration, and stationary-bootstrap calculation server-side, eliminating browser-side metric drift and persisting reproducible runs keyed by deterministic SHA-derived \texttt{run\_id}.
+  \item \textbf{Interactive Frontend (Next.js / TypeScript / Recharts):} Features seven dedicated analytical views---Overview, filterable IPO Universe, Company Research Dossiers (Sections A--H), an interactive Simulation Lab supporting custom intensity, duration, and liquidity multipliers plus JSON export and \texttt{run\_id} replay, Methodology documentation, Data Sources \& Quality audit tables, and this Research Paper viewer---visually verified at desktop (1440px, 1366px), tablet (768px), and mobile (390px) viewports via automated Playwright regression checks.
+\end{itemize}
