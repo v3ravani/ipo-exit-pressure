@@ -1,0 +1,46 @@
+# Data-Source Inventory (`Phase 0 Empirical Probe`)
+
+Every endpoint, archive, and publication below was directly queried and verified during Phase 0 (`2026-11-24`). Endpoints that failed or returned access blocks (`403` / paywalls) are documented honestly alongside verified workarounds.
+
+---
+
+## 1. Directly Accessible Primary Exchange & Market Data Sources
+
+| ID | Source & Provider | Verified URL / Endpoint Pattern | Probe Status | Granularity & Fields | Time Coverage Verified | Licensing & Usage Notes |
+|---|---|---|---|---|---|---|
+| **DS-01** | **NSE Security-wise Full Bhavcopy (`sec_bhavdata_full`)** — National Stock Exchange of India | `https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_DDMMYYYY.csv` | **HTTP 200** (CSV) | Daily per-ISIN/symbol (`EQ` series): `PREV_CLOSE`, `OPEN_PRICE`, `HIGH_PRICE`, `LOW_PRICE`, `LAST_PRICE`, `CLOSE_PRICE`, `AVG_PRICE` (VWAP), `TTL_TRD_QNTY`, `TURNOVER_LACS`, `NO_OF_TRADES`, `DELIV_QTY`, `DELIV_PER`. | Verified live from `15-Jul-2021` through `24-Nov-2026` (trading days only). | **Unadjusted** for splits/bonuses/dividends (verified on `NYKAA` 10-Nov-2022 bonus ex-date). Subject to NSE terms; cache locally with checksums; do not bulk-redistribute raw exchange archives. |
+| **DS-02** | **NSE Equity Master (`EQUITY_L.csv`)** — NSE India | `https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv` | **HTTP 200** (CSV, 2,644 rows) | `SYMBOL`, `NAME OF COMPANY`, `SERIES`, `DATE OF LISTING`, `PAID UP VALUE`, `MARKET LOT`, `ISIN NUMBER`, `FACE VALUE`. | Current active NSE-listed equity master (`24-Nov-2026`). | Reflects *current* symbol after renames (e.g., `ETERNAL` for former `ZOMATO`, `INE758T01015`), omitting delisted/merged stocks—must track ISIN + historical bhavcopy for survivorship-free coverage. |
+| **DS-03** | **NSE Daily Index Snapshot (`ind_close_all`)** — NSE Indices Ltd. | `https://nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv` | **HTTP 200** (CSV, 128 indices) | Daily `Open`, `High`, `Low`, `Close`, `Points Change`, `Change(%)`, `Volume`, `Turnover (Rs. Cr.)`, `P/E`, `P/B`, `Div Yield` across `Nifty 50`, `Nifty 500`, `Nifty Midcap 100`, `Nifty Smallcap 100`, and sectoral indices (`Nifty Auto`, `Nifty Bank`, `Nifty Energy`, `Nifty Financial Services`, `Nifty FMCG`, `Nifty IT`, `Nifty Media`, `Nifty Metal`, `Nifty Pharma`, `Nifty PSU Bank`, `Nifty Realty`, `Nifty India Consumption`, `Nifty Infrastructure`, `Nifty Services Sector`, etc.). | Verified `15-Jul-2021` through `23-Nov-2026`. | Primary authoritative source for Indian broad and sector benchmark returns. |
+| **DS-04** | **NSE UDiFF & Legacy Bhavcopy + MTO Archives** — NSE India | `BhavCopy_NSE_CM_0_0_0_YYYYMMDD_F_0000.csv.zip` / `cmDDMMMYYYYbhav.csv.zip` / `MTO_DDMMYYYY.DAT` | **HTTP 200** (ZIP/DAT) | Complete ISIN-tagged daily OHLCV and deliverable positions (`MTO` provides ISIN-level `DELIV_QTY` across legacy dates). | Verified `2023–2024` transition. | Secondary backup/cross-check for `sec_bhavdata_full` and explicit ISIN verification on historical dates. |
+| **DS-05** | **Yahoo Finance v8 Chart API** — Yahoo Finance (NSE `.NS` & Index tickers) | `https://query1.finance.yahoo.com/v8/finance/chart/{SYMBOL}.NS?range=10y&interval=1d&events=div,splits` | **HTTP 200** (JSON) | Daily `open`, `high`, `low`, `close`, `adjclose`, `volume`, plus structured `events.splits` and `events.dividends` (e.g., `NYKAA.NS` 6:1 split/bonus factor on `2022-11-10`) and index series `^NSEI` (NIFTY 50) & `^CRSLDX` (NIFTY 500). | Full listing history through `2026-11-23`. | **Supplementary corporate-action & cross-check source** (`prd.txt` §4.2). Uses *current* NSE ticker (`ETERNAL.NS` works; `ZOMATO.NS` returns `404`). Requires rate-limited retrieval and explicit cross-validation against NSE `sec_bhavdata_full` raw closes. |
+
+---
+
+## 2. Official Regulatory & Primary Offer Sources
+
+| ID | Source & Provider | Verified URL / Endpoint Pattern | Probe Status | Granularity & Fields | Time Coverage Verified | Licensing & Usage Notes |
+|---|---|---|---|---|---|---|
+| **DS-06** | **SEBI Investor Behaviour Study (Sep 2024)** — SEBI DEPA | `https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1725270963087.pdf` | **HTTP 200** (30-page PDF) | Aggregate & bucketed exit rates (`LD`, `LD+2`, `1W`, `1M`, `3M`, `6M`, `1Y`) by allotment category (Retail, NII, QIB, Exclusive QIB, Anchor) and holder type (Individuals, MFs, FPIs, Banks, Corporates); disposition-effect split ($>20\%$ vs $<0\%$ return); pre/post-April 2022 NII policy impact. | `Apr 2021 – Dec 2023` (144 Mainboard IPOs). | Public official regulatory research. **Aggregate only**—underlying PAN-ISIN depository records are non-public. |
+| **DS-07** | **SEBI Anchor Investor Exit Study (Aug 2026)** — SEBI DEPA | `https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786626639410.pdf` | **HTTP 200** (25-page PDF) | Aggregate, issue-size-bucket, and category-wise (FPI, MF, AIF, Other QIB, Body Corporate) anchor lock-in exits at $T+29$, $T+33$, $T+60$, $T+93$, $T+180$, $T+365$, plus $T+29 \to T+33$ and $T+89 \to T+93$ price impact buckets. | `Apr 2022 – Oct 2025` (242 Mainboard IPOs; 167 to 1Y). | Public official regulatory research. Crucial empirical calibration for 30-day and 90-day anchor supply shocks. |
+| **DS-08** | **SEBI Public Issues / RHP & Final Offer Documents** — SEBI | `https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=10` | **HTTP 200** (HTML + PDF links) | Official DRHP/RHP/Prospectus PDFs containing audited pre-IPO financials, Objects of the Issue, Offer-for-Sale vs Fresh Issue shares, Risk Factors, and Promoter pre/post-issue shareholding. | Ongoing mainboard filings. | Authoritative primary legal source for issuer metadata and pre-IPO financial statements. |
+
+---
+
+## 3. IPO Metadata, Subscription, Fundamentals, and Logos
+
+| ID | Source & Provider | Verified URL / Endpoint Pattern | Probe Status | Granularity & Fields | Limitations / Access Notes |
+|---|---|---|---|---|---|
+| **DS-09** | **Chittorgarh IPO Master & Subscription JSON Endpoints** | `https://webnodejs.chittorgarh.com/cloud/report/data-read/82/...` (Issue List) & `.../21/...` (Subscription) + individual IPO HTML pages | **HTTP 200** (JSON + SSR HTML) | Report 82: Legal/IPO name, `~isin`, `~nse_symbol`, `~bse_script_code`, Opening/Closing/Listing dates, Issue Price, Issue Size (₹ Cr), Fresh Capital vs OFS (₹ Cr), Lead Manager. Report 21: `QIB (x)`, `sNII (x)`, `bNII (x)`, `NII (x)`, `Retail (x)`, `Employee (x)`, `Total (x)`, `Applications`. Detail HTML: Price Band, Lot Size, Pre/Post Shares, Pre/Post EPS, P/E, ROE, ROCE, Debt/Equity, NAV. | **Partial paywall:** Detailed per-category *Shares Offered vs Shares Bid For* table on individual HTML pages is gated behind `IPOMatrix.com` login; however, Report 21 JSON still serves category oversubscription multiples (`x`), and exact category reservation shares follow SEBI ICDR Reg 6(1)/6(2) verified against RHP / Basis of Allotment notices. |
+| **DS-10** | **Screener.in Company Pages** | `https://www.screener.in/company/{SYMBOL}/consolidated/` (or standalone) | **HTTP 200** (HTML) | Post-IPO annual & quarterly Revenue, Operating Profit (EBITDA), OPM %, Net Profit, EPS, Borrowings, Total Assets, Equity/Reserves, ROE %, ROCE %, Shareholding Pattern (Promoters, FII, DII, Public quarterly %). | Supplementary cross-check for post-IPO financial statements & quarterly institutional/retail shareholding snapshots; cross-validate against NSE/BSE filings and RHP. |
+| **DS-11** | **Official Company Websites / IR Kits** | Company corporate domains & media kits | To be verified per selected IPO (Phase 1) | Official high-resolution SVG/PNG corporate logos and business descriptions. | Must record original URL, retrieval date, and attribution in `assets/logos/` manifest (`prd.txt` §4.11). |
+
+---
+
+## 4. Blocked or Restricted Endpoints (Documented Failures)
+
+| Endpoint Tested | Observed Result | Cause & Mitigation |
+|---|---|---|
+| `https://www.nseindia.com/api/quote-equity`, `api/public-past-issues`, `api/historical/cm/equity` | **HTTP 403 Forbidden** | Akamai WAF bot protection blocks direct automated `urllib` sessions. **Mitigation:** Use official `nsearchives.nseindia.com` static CSV/ZIP archives (`DS-01`–`DS-04`), which return reliable `HTTP 200` without WAF blocks. |
+| `https://api.bseindia.com/BseIndiaAPI/api/IPOList/w` | **HTTP 403 Forbidden** | Direct headless request blocked by BSE WAF. **Mitigation:** Use NSE archives + SEBI filings + Chittorgarh structured reports; use BSE website manually or via headless browser only if a specific BSE-only check is needed. |
+| Depository PAN-ISIN Daily Holdings (CDSL / NSDL) | **Non-Public / Confidential** | Protected regulatory/depository records; accessible only to SEBI (`sebi2024`, `sebi2026`). **Mitigation:** Never fabricate company-level daily retail selling; construct transparent estimated proxies and SEBI-calibrated exit parameters. |
+| Historical Intraday Tick / Level-2 Order Book (NSE 2021–2025) | **Commercial / Unavailable Free** | NSE historical tick/order-book data is a paid institutional data product. **Mitigation:** Do not invent intraday bid-ask spreads; restrict liquidity metrics to daily observables (`Amihud ILLIQ`, `High-Low Range`, `Turnover/Float`, `DELIV_PER`, `NO_OF_TRADES`). |
