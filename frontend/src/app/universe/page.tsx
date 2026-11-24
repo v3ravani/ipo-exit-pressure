@@ -195,7 +195,7 @@ export default function UniversePage() {
                     </Link>
                   </td>
                   <td className="px-3 py-2.5 text-muted">{c.sector}</td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-ink">{c.listing_date}</td>
+                  <td className="whitespace-nowrap px-3 py-2.5 font-mono tabular-nums text-ink">{c.listing_date}</td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">{formatInr(c.issue_price, 0)}</td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">{c.issue_size_cr.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</td>
                   <td className={`px-3 py-2.5 text-right font-mono font-medium tabular-nums ${c.listing_gain_pct >= 0 ? "text-pos" : "text-neg"}`}>

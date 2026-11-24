@@ -208,7 +208,10 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
           </h2>
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
             <RowKV k="Total Issue Size" v={`₹${ipo_info.issue_size_cr.toLocaleString("en-IN")} Cr`} />
-            <RowKV k="Fresh / OFS Split" v={`₹${ipo_info.fresh_issue_cr} / ₹${ipo_info.ofs_issue_cr} Cr`} />
+            <RowKV
+              k="Fresh / OFS Split"
+              v={`₹${ipo_info.fresh_issue_cr.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ₹${ipo_info.ofs_issue_cr.toLocaleString("en-IN", { maximumFractionDigits: 2 })} Cr`}
+            />
             <RowKV k="Price Band" v={ipo_info.price_band_low ? `₹${ipo_info.price_band_low}–₹${ipo_info.price_band_high}` : "—"} />
             <RowKV k="Lot Size" v={ipo_info.lot_size ? `${ipo_info.lot_size} shares` : "—"} />
             <RowKV k="QIB Subscription" v={ipo_info.subscription.qib_x ? `${ipo_info.subscription.qib_x.toFixed(2)}x` : "—"} />
@@ -266,7 +269,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
                 <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} />
                 <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine y={100} stroke="#747B75" strokeDasharray="2 2" />
                 <Line type="monotone" dataKey="stock_idx_100" name={`${header.symbol} (Adj)`} stroke="#145C59" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="mkt_idx_100" name="Nifty 500" stroke="#747B75" strokeDasharray="4 3" strokeWidth={1.6} dot={false} />
@@ -368,8 +371,8 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
               <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
               <YAxis tick={{ fontSize: 11, fill: "#747B75" }} domain={["auto", "auto"]} />
               <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Area type="monotone" dataKey="ci_band" name="90% Bootstrap Band (-50%)" fill="#E9EFED" stroke="none" />
+              <Legend verticalAlign="top" height={42} wrapperStyle={{ fontSize: 11 }} />
+              <Area type="monotone" dataKey="ci_band" name="90% Bootstrap Band (-50%)" fill="#DCE5E1" stroke="#9EA7A2" strokeWidth={0.5} />
               <Line type="monotone" dataKey="observed" name="Observed Historical (₹)" stroke="#292D2C" strokeWidth={2} dot={false} />
               <Line type="monotone" dataKey="reduced_50" name="Reduced Pressure (-50%)" stroke="#28734F" strokeDasharray="5 3" strokeWidth={1.8} dot={false} />
               <Line type="monotone" dataKey="increased_50" name="Increased Pressure (+50%)" stroke="#B34A45" strokeDasharray="2 2" strokeWidth={1.8} dot={false} />
@@ -406,7 +409,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
               <li key={i} className="flex items-center justify-between border-b border-hairline pb-1.5 last:border-b-0">
                 <span className="text-ink">{s.label}</span>
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-teal underline">
+                  <a href={s.url} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-mono text-[11px] text-teal underline">
                     Source Link
                   </a>
                 ) : (
@@ -433,9 +436,9 @@ function StatBox({ label, value, tone = "neutral" }: { label: string; value: str
 
 function RowKV({ k, v }: { k: string; v: string }) {
   return (
-    <div className="flex items-center justify-between border-b border-hairline py-1">
+    <div className="flex items-center justify-between gap-2 border-b border-hairline py-1">
       <span className="text-muted">{k}</span>
-      <span className="font-mono font-medium tabular-nums text-ink">{v}</span>
+      <span className="text-right font-mono font-medium tabular-nums text-ink">{v}</span>
     </div>
   );
 }

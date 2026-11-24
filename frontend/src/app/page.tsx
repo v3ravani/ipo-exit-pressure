@@ -146,12 +146,12 @@ export default function OverviewPage() {
         >
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.cumulative_trajectories} margin={{ top: 10, right: 16, left: 0, bottom: 10 }}>
+              <LineChart data={data.cumulative_trajectories} margin={{ top: 4, right: 16, left: 0, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
-                <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Trading Sessions Post-Listing", position: "insideBottom", offset: -4, fontSize: 11, fill: "#747B75" }} />
+                <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Trading Sessions Post-Listing", position: "insideBottom", offset: -10, fontSize: 11, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} unit="%" />
                 <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine y={0} stroke="#747B75" strokeDasharray="2 2" />
                 <Line type="monotone" dataKey="median_stock_idx" name="Median IPO Return (%)" stroke="#145C59" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="mean_stock_idx" name="Mean IPO Return (%)" stroke="#315B48" strokeWidth={1.8} strokeDasharray="5 3" dot={false} />
@@ -173,14 +173,14 @@ export default function OverviewPage() {
           sourceNote="NSE Daily Prices & Nifty 500 Benchmark."
           methodNote="Small sector cell counts (n=1 to n=5) reflect sample stratification; interpret as descriptive cohort patterns."
         >
-          <div className="h-72">
+          <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.sector_comparison} margin={{ top: 10, right: 12, left: 0, bottom: 42 }}>
+              <BarChart data={data.sector_comparison} margin={{ top: 4, right: 12, left: 0, bottom: 12 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
-                <XAxis dataKey="sector" angle={-25} textAnchor="end" interval={0} tick={{ fontSize: 10, fill: "#747B75" }} />
+                <XAxis dataKey="sector" angle={-28} textAnchor="end" interval={0} height={68} tick={{ fontSize: 10, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} unit="%" />
                 <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine y={0} stroke="#292D2C" />
                 <Bar dataKey="median_bhar30_pct" name="Median 30d BHAR (%)" fill="#145C59" />
                 <Bar dataKey="median_bhar90_pct" name="Median 90d BHAR (%)" fill="#315B48" />
@@ -198,11 +198,11 @@ export default function OverviewPage() {
           sourceNote="NSE Day-0 Bhavcopy & 90-Session Post-Listing Series."
           methodNote="Horizontal zero line separates 90d market outperformers from underperformers."
         >
-          <div className="h-72">
+          <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 10, right: 16, left: 0, bottom: 16 }}>
+              <ScatterChart margin={{ top: 10, right: 16, left: 0, bottom: 22 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
-                <XAxis type="number" dataKey="listing_gain_pct" name="Listing Gain" unit="%" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Issue-to-Open Listing Gain (%)", position: "insideBottom", offset: -6, fontSize: 11, fill: "#747B75" }} />
+                <XAxis type="number" dataKey="listing_gain_pct" name="Listing Gain" unit="%" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Issue-to-Open Listing Gain (%)", position: "insideBottom", offset: -10, fontSize: 11, fill: "#747B75" }} />
                 <YAxis type="number" dataKey="bhar_90_mkt_pct" name="90d BHAR" unit="%" tick={{ fontSize: 11, fill: "#747B75" }} />
                 <Tooltip
                   cursor={{ strokeDasharray: "3 3" }}
@@ -231,13 +231,13 @@ export default function OverviewPage() {
       >
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={data.pressure_profile} margin={{ top: 10, right: 18, left: 0, bottom: 10 }}>
+            <ComposedChart data={data.pressure_profile} margin={{ top: 4, right: 18, left: 0, bottom: 20 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
-              <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Trading Sessions Post-Listing (Week 1 = 0–4; ~T+30 = ~21; ~T+90 = ~63)", position: "insideBottom", offset: -4, fontSize: 11, fill: "#747B75" }} />
+              <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} label={{ value: "Sessions Post-Listing (W1: 0–4 · ~T+30: 21 · ~T+90: 63)", position: "insideBottom", offset: -10, fontSize: 10, fill: "#747B75" }} />
               <YAxis yAxisId="left" tick={{ fontSize: 11, fill: "#145C59" }} unit="%" />
               <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fill: "#B34A45" }} unit="x" />
               <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend verticalAlign="top" height={40} wrapperStyle={{ fontSize: 11 }} />
               <Bar yAxisId="left" dataKey="mean_q_sebi" name="Est. SEBI-Calibrated Pressure (% Float)" fill="#145C59" opacity={0.8} />
               <Line yAxisId="right" type="monotone" dataKey="median_abn_to" name="Observed Median Abnormal Turnover (x)" stroke="#B34A45" strokeWidth={2} dot={false} />
             </ComposedChart>
@@ -264,7 +264,7 @@ function KpiCell({
     <div className="border border-hairline bg-paper px-3 py-2.5">
       <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
       <div className={`mt-1 font-mono text-lg font-semibold tabular-nums ${color}`}>{value}</div>
-      <div className="mt-0.5 truncate text-[11px] text-muted">{sub}</div>
+      <div className="mt-0.5 text-[11px] leading-tight text-muted">{sub}</div>
     </div>
   );
 }

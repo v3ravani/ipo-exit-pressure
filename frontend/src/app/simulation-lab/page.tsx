@@ -159,7 +159,7 @@ function SimulationLabContent() {
               <button
                 type="button"
                 onClick={handleExportJson}
-                className="inline-flex items-center gap-1 border border-hairline bg-paper px-3 py-1.5 text-xs text-ink hover:border-teal"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-hairline bg-paper px-3 py-1.5 text-xs text-ink hover:border-teal"
               >
                 <Download className="h-3.5 w-3.5" /> Export JSON
               </button>
@@ -168,8 +168,8 @@ function SimulationLabContent() {
         </div>
 
         {/* Parameter Controls */}
-        <div className="mt-5 grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2 lg:grid-cols-6">
-          <div>
+        <div className="mt-5 grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">IPO Company</label>
             <select
               aria-label="Company selector"
@@ -185,7 +185,20 @@ function SimulationLabContent() {
             </select>
           </div>
 
-          <div>
+          <div className="lg:col-span-4">
+            <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">Model Spec</label>
+            <select
+              aria-label="Model specification"
+              value={modelSpec}
+              onChange={(e) => setModelSpec(e.target.value as "pooled_liquidity_interacted" | "market_adjusted_baseline")}
+              className="mt-1 w-full border border-hairline bg-paper px-2.5 py-1.5 text-xs text-ink"
+            >
+              <option value="pooled_liquidity_interacted">Pooled Liquidity-Interacted</option>
+              <option value="market_adjusted_baseline">Market-Adjusted Baseline</option>
+            </select>
+          </div>
+
+          <div className="lg:col-span-4">
             <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">
               Horizon: <span className="font-mono text-ink">{horizon} sessions</span>
             </label>
@@ -201,7 +214,7 @@ function SimulationLabContent() {
             />
           </div>
 
-          <div>
+          <div className="lg:col-span-4">
             <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">
               Pressure Mult: <span className="font-mono text-ink">{pressureMult.toFixed(2)}x</span>
             </label>
@@ -217,7 +230,7 @@ function SimulationLabContent() {
             />
           </div>
 
-          <div>
+          <div className="lg:col-span-4">
             <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">
               Early Duration: <span className="font-mono text-ink">{duration} sessions</span>
             </label>
@@ -233,7 +246,7 @@ function SimulationLabContent() {
             />
           </div>
 
-          <div>
+          <div className="lg:col-span-4">
             <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">
               Liquidity Mult: <span className="font-mono text-ink">{liqMult.toFixed(2)}x</span>
             </label>
@@ -247,19 +260,6 @@ function SimulationLabContent() {
               onChange={(e) => setLiqMult(Number(e.target.value))}
               className="mt-2 w-full accent-teal"
             />
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-medium uppercase tracking-wide text-muted">Model Spec</label>
-            <select
-              aria-label="Model specification"
-              value={modelSpec}
-              onChange={(e) => setModelSpec(e.target.value as "pooled_liquidity_interacted" | "market_adjusted_baseline")}
-              className="mt-1 w-full border border-hairline bg-paper px-2.5 py-1.5 text-xs text-ink"
-            >
-              <option value="pooled_liquidity_interacted">Pooled Liquidity-Interacted</option>
-              <option value="market_adjusted_baseline">Market-Adjusted Baseline</option>
-            </select>
           </div>
         </div>
 
@@ -339,13 +339,13 @@ function SimulationLabContent() {
           >
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={chartData}>
+                <ComposedChart data={chartData} margin={{ top: 4, right: 12, left: 6, bottom: 6 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                   <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
                   <YAxis tick={{ fontSize: 11, fill: "#747B75" }} domain={["auto", "auto"]} />
                   <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 12 }} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Area type="monotone" dataKey="ci_band" name="90% Stationary Bootstrap Band" fill="#E9EFED" stroke="none" />
+                  <Legend verticalAlign="top" height={46} wrapperStyle={{ fontSize: 11 }} />
+                  <Area type="monotone" dataKey="ci_band" name="90% Stationary Bootstrap Band" fill="#DCE5E1" stroke="#9EA7A2" strokeWidth={0.5} />
                   <Line type="monotone" dataKey="observed" name="Observed Historical" stroke="#292D2C" strokeWidth={2.2} dot={false} />
                   <Line type="monotone" dataKey="user_cf" name={`User Scenario (${sim.parameters.pressure_multiplier.toFixed(2)}x)`} stroke="#145C59" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="reduced_50" name="Reduced (-50%)" stroke="#28734F" strokeDasharray="5 3" strokeWidth={1.6} dot={false} />
@@ -370,7 +370,7 @@ function SimulationLabContent() {
                     <XAxis dataKey="session_idx" tick={{ fontSize: 10, fill: "#747B75" }} />
                     <YAxis tick={{ fontSize: 10, fill: "#747B75" }} unit="%" />
                     <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E7E1", fontSize: 11 }} />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 11 }} />
                     <Bar dataKey="q_base_pct" name="Baseline Q (%)" fill="#747B75" />
                     <Bar dataKey="q_cf_pct" name="User Q_CF (%)" fill="#145C59" />
                   </BarChart>
@@ -387,7 +387,7 @@ function SimulationLabContent() {
             >
               <div className="h-60">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData}>
+                  <LineChart data={chartData} margin={{ top: 8, right: 12, left: 8, bottom: 6 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                     <XAxis dataKey="session_idx" tick={{ fontSize: 10, fill: "#747B75" }} />
                     <YAxis tick={{ fontSize: 10, fill: "#747B75" }} />
