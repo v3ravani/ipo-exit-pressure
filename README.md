@@ -1,44 +1,83 @@
 # Beyond Listing-Day Gains: Retail IPO Selling Behaviour and Long-Term Stock Performance in India
 
 **Analytical Framework:** IPO Exit Pressure & Counterfactual Valuation Model  
-**Market Scope:** Indian Mainboard IPOs (NSE & BSE)  
-**Repository Status:** Private — Phase 0 (Research & Feasibility)
+**Market Scope:** Indian Mainboard IPOs (Post-April 2022 SEBI Regime, NSE & BSE)  
+**Repository Visibility:** Private (`v3ravani/ipo-exit-pressure`)
 
 ---
 
-## Project Overview
+## Project Summary
 
-This repository houses an empirical financial research paper, reproducible data-engineering and econometric pipeline, counterfactual simulation engine, and interactive research web application investigating how post-listing investor exit behaviour—particularly retail flipping and staggered institutional lock-in unlocks—relates to listing-day price discovery, aftermarket liquidity, and medium-to-long-run stock performance in Indian mainboard IPOs.
+This project delivers an end-to-end empirical research study, reproducible historical data pipeline, structural econometric and counterfactual valuation engine, FastAPI + Next.js interactive web platform, and compiled two-column academic LaTeX manuscript examining how post-listing investor exit pressure interacts with market liquidity and medium-term stock performance in Indian mainboard IPOs.
 
-### Non-Negotiable Research Principles
-
-1. **No fabricated data or synthetic market observations:** All historical prices, delivery statistics, index series, and issue metadata originate from verified Indian market and regulatory sources.
-2. **Strict distinction between observed and estimated quantities:** Public market-clearing volume and delivery quantities are never misrepresented as direct investor-category net retail selling.
-3. **Econometric humility:** Correlation and reduced-form price-impact parameters are not presented as causal proof without explicit identification strategies and robustness diagnostics.
-4. **Reproducibility:** Every dataset, model specification, simulation run, and paper figure/table is versioned and traced back to raw source manifests.
+### Non-Negotiable Integrity Guarantees
+1. **Zero synthetic market data:** All daily OHLCV, deliverable-position, index, corporate-action, and primary-offer records come from verified exchange/regulatory archives with SHA-256 provenance manifests.
+2. **Strict Observed vs. Estimated separation:** Daily exchange volume and gross `DELIV_QTY` are market-clearing aggregates and never conflated with direct PAN-level retail sales. `Q_SEBI` is explicitly tagged as a predetermined SEBI-calibrated supply proxy.
+3. **Econometric humility:** Correlation and conditional counterfactual trajectories are disclosed with standard errors, LOOCV metrics, cohort stability checks, and seasoned placebo diagnostics (`0.00%`).
 
 ---
 
-## Repository Structure
+## Repository Architecture
 
 ```text
 ipo-exit-pressure/
+├── backend/
+│   ├── pyproject.toml
+│   └── src/ipo_research/
+│       ├── db/            # 16-table SQLAlchemy ORM + provenance & quality schema
+│       ├── ingestion/     # NSE archives, Yahoo CA, Chittorgarh/Groww/Screener, logos
+│       ├── analysis/      # Returns, CAR/BHAR, Amihud ILLIQ, SEBI/delivery proxies, H1-H5
+│       ├── models/        # Structural counterfactual engine + stationary block bootstrap
+│       ├── validation/    # Completeness, OHLC invariant, and audit quality checks
+│       └── api/           # FastAPI application owning all analytics & /api/paper/pdf
+├── frontend/              # Next.js 15 + TypeScript + Tailwind + Recharts light-theme UI
 ├── research/
-│   ├── literature/          # Verified bibliography, literature database, critical review, gap matrix
-│   ├── methodology/         # Research questions, testable hypotheses, variable dictionary, model design
-│   ├── data/                # Source inventory and empirical data-feasibility assessment
-│   ├── research_readiness_report.md
-│   └── execution_roadmap.md
-├── docs/
-│   └── visual_reference_spec.md
-├── data/                    # (Phase 1+) Raw manifests, schemas, validated processed datasets
-├── backend/                 # (Phase 2–4) Research engine, counterfactual model, FastAPI service
-├── frontend/                # (Phase 4–5) Next.js light-theme research workspace & Simulation Lab
-└── .github/                 # CI/CD workflows (to be expanded as code phases begin)
+│   ├── literature/        # 42 Crossref/SEBI-verified BibTeX references & review
+│   ├── data/ & methodology/
+│   └── paper/             # LaTeX source, generated tables/figures, beyond_listing_day_gains.pdf
+├── scripts/               # generate_paper_assets.py (zero-transcription table/plot sync)
+├── tests/                 # Pytest unit, pipeline, econometric, and FastAPI integration tests
+├── deploy/                # Docker, Render, Vercel, and deployment documentation
+└── docs/                  # Visual reference spec & Playwright multi-viewport QA evidence
 ```
 
 ---
 
-## Current Phase: Phase 0 — Research & Feasibility
+## Quickstart (Local Full-Stack)
 
-Phase 0 deliverables focus exclusively on literature verification, regulatory evidence synthesis (including SEBI's September 2024 and August 2026 IPO studies), empirical endpoint probing, variable definitions, and methodological defensibility prior to writing production pipeline or UI code.
+### 1. Backend & Dataset Pipeline
+```bash
+pip install -e "./backend[dev]"
+python -m ipo_research.ingestion.pipeline
+python -m ipo_research.analysis.runner
+pytest -v tests
+uvicorn ipo_research.api.main:app --host 127.0.0.1 --port 8000
+```
+
+### 2. Frontend Application
+```bash
+cd frontend
+npm install
+npm run typecheck && npm run build
+npm run start -- --port 3000
+```
+
+### 3. Research Paper Assets & PDF Compilation
+```bash
+python scripts/generate_paper_assets.py
+cd research/paper
+pdflatex -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+```
+
+---
+
+## Key Empirical Highlights (20 Stratified IPOs / 11,016 Daily Firm-Sessions)
+
+- **Skewness & Secondary Performance:** Issue-to-open listing gain averages `+29.86%` (`median +6.64%`), while 10 of 20 listings underperform Nifty 500 at 90 trading sessions (`median 90d BHAR +1.24%`; Fama 1998 calendar-time VW monthly alpha `+0.60%`, `t = 0.55`).
+- **Wave-1 Disposition Activity (`H1`):** Strong listing-gain IPOs (`>20%`) show higher median Week-1 abnormal float turnover (`29.96x` vs. `23.52x`, `p = 0.105`).
+- **Wave-2 Anchor Unlock Surges (`H4`):** Mean abnormal turnover jumps to `6.26x` (`median 2.44x`) in `T+30` anchor lock-in unlock windows vs. `1.83x` (`median 1.28x`) in seasoned placebo windows (`p = 5.53e-10`).
+- **Transitory Liquidity Impact (`H3` & Layer B):** Distributed-lag estimates find significant contemporaneous impact (`coef = -0.9249`, `p = 0.041`) followed by lag-1 reversal (`+1.6927`, `p = 0.077`) and consistent liquidity amplification across early (`+0.5957`) and late (`+0.6008`) cohorts.
+- **ICDR Regime Divergence (`H5`):** Reg 6(2) alternate-route IPOs (`n=5`) experience deeper median maximum drawdowns (`-70.54%`) than Reg 6(1) profitability issuers (`-45.56%`).

@@ -23,7 +23,7 @@ from ipo_research.config import (
     PROCESSED_DATA_DIR,
     RESEARCH_DIR,
 )
-from ipo_research.db import get_db
+from ipo_research.db import get_db, init_db
 from ipo_research.db.models import (
     IPO,
     Company,
@@ -43,6 +43,7 @@ app = FastAPI(
     version="0.1.0",
     description="Empirical Indian mainboard IPO exit pressure and counterfactual valuation API.",
 )
+init_db()
 
 _cors_origins = os.environ.get("CORS_ORIGINS", "*").split(",")
 app.add_middleware(

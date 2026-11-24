@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY backend/ ./backend/
+COPY data/manifests/ ./data/manifests/
+COPY data/processed/ ./data/processed/
+COPY assets/logos/ ./assets/logos/
+COPY research/literature/verified_references.bib ./research/literature/verified_references.bib
+COPY research/paper/beyond_listing_day_gains.pdf ./research/paper/beyond_listing_day_gains.pdf
+
+RUN pip install --no-cache-dir -e ./backend
+
+EXPOSE 8000
+
+CMD ["uvicorn", "ipo_research.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
