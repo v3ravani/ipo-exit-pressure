@@ -1,0 +1,2968 @@
+# MASTER PROJECT EXECUTION PROMPT
+# BEYOND LISTING-DAY GAINS
+## Retail IPO Selling Behaviour and Long-Term Stock Performance in India
+
+**Research Framework:** IPO Exit Pressure & Counterfactual Valuation Model  
+**Market:** Indian Equity Market  
+**Primary Universe:** NSE and BSE Mainboard IPOs  
+**Initial Sample:** 15–20 carefully selected listed companies  
+**Primary Deliverables:** Academic Research Paper (LaTeX) + Fully Functional Research Website  
+**Repository:** New Private GitHub Repository  
+**Deployment:** Publicly accessible website using free hosting wherever feasible  
+**Research Standard:** Evidence-based, statistically defensible, reproducible  
+**Design Standard:** Professional financial research interface, light theme  
+**Development Standard:** Production-quality engineering, incremental GitHub pushes, automated testing and iterative Playwright UI audits
+
+---
+
+# 0. YOUR ROLE AND EXECUTION EXPECTATIONS
+
+Act as a multidisciplinary research and engineering team consisting of:
+
+1. A financial economist specialising in IPO markets and market microstructure.
+2. An academic researcher experienced in empirical finance and econometrics.
+3. A quantitative researcher specialising in statistical modelling, price impact and counterfactual analysis.
+4. A financial data engineer specialising in Indian equity-market data.
+5. A senior full-stack engineer.
+6. A senior frontend and product designer.
+7. A LaTeX academic publishing specialist.
+8. A software testing and quality assurance engineer.
+
+You are responsible for taking this project from research conception to a completed, deployed and documented product.
+
+Do not treat this as a routine website-development assignment.
+
+This is a research-driven financial analytics project. Its scientific credibility, dataset quality, methodology, numerical accuracy and presentation quality are more important than the speed of initial development.
+
+You have sufficient time and token budget. Do not rush, skip research or prematurely start implementation.
+
+## Absolute priorities
+
+In order of importance:
+
+1. Genuine academic research and literature verification.
+2. Real, reliable and traceable historical financial datasets.
+3. Correct research methodology and mathematical formulations.
+4. Accuracy, statistical validation and counterfactual limitations.
+5. A high-quality, professional research website.
+6. A properly written and typeset LaTeX paper.
+7. Reproducibility, testing and GitHub history.
+8. Successful deployment with a working public URL.
+
+Do not sacrifice any of these for a quick demonstration.
+
+## Non-negotiable restrictions
+
+- No fabricated financial data.
+- No synthetic historical market observations presented as real.
+- No fake company names.
+- No fake company logos.
+- No fabricated research papers.
+- No fabricated DOI identifiers.
+- No invented regression coefficients.
+- No invented accuracy metrics.
+- No invented empirical conclusions.
+- No hardcoded demonstration values presented as actual results.
+- No arbitrary mathematical formulas chosen merely to generate attractive simulation charts.
+- No treating historical trading volume as retail selling.
+- No treating delivery quantity as direct retail net selling.
+- No presenting a hypothetical counterfactual as an observed historical price.
+- No claiming causal identification without an appropriate identification strategy.
+- No generic AI-generated dashboard appearance.
+- No generic AI-generated academic writing.
+- No pushing unfinished, broken or unreviewed code.
+
+If data is unavailable, explicitly disclose it. Do not silently substitute fabricated values.
+
+If a research hypothesis cannot be adequately tested with available data, explain the limitation and redesign the methodology.
+
+---
+
+# 1. PROJECT IDENTITY AND RESEARCH OBJECTIVE
+
+## 1.1 Official title
+
+**Beyond Listing-Day Gains: Retail IPO Selling Behaviour and Long-Term Stock Performance in India**
+
+## 1.2 Research framework
+
+IPO Exit Pressure & Counterfactual Valuation Model.
+
+Use this as the name of the analytical framework within the research.
+
+Do not invent an additional artificial product name. The main title and research subject should establish the project's identity.
+
+## 1.3 Central research question
+
+Indian IPOs frequently experience substantial listing-day activity, often followed by significant price movements over subsequent trading sessions.
+
+Retail investors may sell their allotted shares to realise immediate listing gains. Such selling can interact with available liquidity, trading volume, investor sentiment and market conditions.
+
+The project investigates:
+
+**How is retail investor exit behaviour associated with IPO listing-day price discovery and subsequent aftermarket stock performance, and how might the observed price trajectory differ under alternative selling-pressure assumptions?**
+
+## 1.4 Research objectives
+
+Investigate:
+
+1. The relationship between IPO listing gains and subsequent stock performance.
+2. The extent and timing of retail investor exits after listing.
+3. The relationship between selling-pressure proxies and aftermarket liquidity.
+4. The relationship between abnormal trading activity and price volatility.
+5. Differences in aftermarket performance across IPOs with different listing outcomes.
+6. The effect of IPO subscription levels and investor-category allocation on subsequent performance.
+7. The relationship between short-term performance and longer-term returns.
+8. The role of market conditions and sector performance.
+9. The potential price impact of alternative selling-pressure scenarios.
+10. The uncertainty and limitations associated with estimating hypothetical price trajectories.
+
+## 1.5 Scope
+
+Focus on Indian mainboard IPOs listed on NSE and/or BSE.
+
+Do not combine SME IPOs with the mainboard sample without a separately justified analysis.
+
+The initial detailed website sample should contain approximately 15–20 companies.
+
+However, first construct a broader eligible IPO universe. Select the featured companies using documented criteria rather than choosing companies based on interesting outcomes.
+
+---
+
+# 2. PHASE ZERO — RESEARCH BEFORE CODING
+
+**This phase is mandatory. Do not start building the website before completing it.**
+
+Spend sufficient time researching actual academic literature, regulatory studies, market-data availability and existing methodologies.
+
+The objective is to understand the research problem before selecting the technology or writing the model.
+
+## 2.1 Conduct a systematic literature investigation
+
+Find and study genuine academic research relating to:
+
+### A. IPO underpricing and listing performance
+
+Investigate:
+
+- IPO underpricing.
+- Initial returns.
+- Listing-day gains.
+- Offer-price valuation.
+- Aftermarket price discovery.
+- IPO allocation and investor demand.
+- Long-run IPO performance.
+
+### B. Retail investor behaviour
+
+Investigate:
+
+- IPO flipping.
+- Retail investor selling behaviour.
+- Investor sentiment.
+- Listing-day profit realisation.
+- Retail participation.
+- Investor-category differences.
+- Short-term speculation.
+
+### C. Market microstructure
+
+Investigate:
+
+- Order imbalance.
+- Trading volume.
+- Market liquidity.
+- Price impact.
+- Bid-ask spreads.
+- Abnormal turnover.
+- Price reversals.
+- Volatility.
+- Market depth, where available.
+
+### D. Long-run performance
+
+Investigate:
+
+- Buy-and-hold abnormal returns.
+- Cumulative abnormal returns.
+- Calendar-time portfolio returns.
+- Benchmark selection.
+- Event-study methodologies.
+- Survivorship bias.
+- IPO performance measurement problems.
+
+### E. Counterfactual estimation
+
+Investigate:
+
+- Structural price-impact models.
+- Market-adjusted return models.
+- Regression-based counterfactuals.
+- Event studies.
+- Difference-in-differences, where appropriate.
+- Matched-company comparisons.
+- Synthetic control, where assumptions and sample size support it.
+- Bootstrap uncertainty estimation.
+- Model sensitivity analysis.
+
+## 2.2 Foundational research to investigate
+
+Start with these genuine foundational works, verify their bibliographic details and retrieve the original papers wherever accessible:
+
+1. Jay R. Ritter (1991), *The Long-Run Performance of Initial Public Offerings*, The Journal of Finance.
+2. Tim Loughran and Jay R. Ritter (1995), *The New Issues Puzzle*, The Journal of Finance.
+3. Jay R. Ritter and Ivo Welch (2002), *A Review of IPO Activity, Pricing, and Allocations*, The Journal of Finance.
+4. Brad M. Barber and John D. Lyon (1997), *Detecting Long-Run Abnormal Stock Returns: The Empirical Power and Specification of Test Statistics*, Journal of Financial Economics.
+5. Eugene F. Fama (1998), *Market Efficiency, Long-Term Returns, and Behavioral Finance*, Journal of Financial Economics.
+6. Brav, Geczy and Gompers (2000), *Is the Abnormal Return Following Equity Issuances Anomalous?*, Journal of Financial Economics.
+
+Also locate and study:
+
+- Empirical research specifically covering Indian IPO markets.
+- Studies of Indian retail investor behaviour.
+- Studies measuring IPO investor exits.
+- Relevant SEBI research and official publications.
+- Studies of Indian IPO aftermarket performance.
+- Research on price impact and liquidity in emerging equity markets.
+
+These are starting points, not an exhaustive bibliography.
+
+Do not assume every paper is directly applicable to India. Explain the geographical, market-structure and sample differences.
+
+## 2.3 Mandatory SEBI investigation
+
+Study the SEBI research on investor participation and selling behaviour in mainboard IPOs.
+
+In particular, investigate the 2024 study covering 144 mainboard IPOs from April 2021 to December 2023.
+
+Verify the reported statistics from the original publication.
+
+Investigate:
+
+- Retail investor selling behaviour.
+- Percentage of allotted shares sold.
+- Selling behaviour during the first week.
+- Selling behaviour over longer periods.
+- Relationship between listing gains and selling activity.
+- Differences between investor categories.
+- Study methodology.
+- Dataset construction.
+- Limitations.
+
+Use SEBI findings as genuine empirical evidence and, where justified, as calibration or contextual information.
+
+Do not automatically apply an aggregate SEBI percentage to every company in the sample.
+
+An aggregate statistic does not establish an individual IPO's actual selling pattern.
+
+## 2.4 Research-source hierarchy
+
+Prioritise:
+
+1. Original peer-reviewed journal papers.
+2. Official regulatory research.
+3. Official exchange publications.
+4. Original working papers from credible institutions.
+5. Academic books and established research references.
+6. Reputable financial research publications.
+
+Avoid:
+
+- SEO-generated articles.
+- Unverified finance blogs.
+- AI-generated paper summaries.
+- Websites that reproduce citations without original sources.
+- Unverified research-paper repositories.
+- Unsubstantiated claims on social media.
+
+Use Google Scholar, Crossref, DOI records, publisher websites, SSRN, institutional repositories and official regulatory sources.
+
+## 2.5 Literature verification
+
+Create a research literature database.
+
+For every paper, record:
+
+- Full title.
+- Authors.
+- Publication year.
+- Journal or institution.
+- DOI.
+- Original publication URL.
+- Research question.
+- Country and market.
+- Dataset.
+- Sample period.
+- Methodology.
+- Important findings.
+- Limitations.
+- Relevance to this project.
+
+Verify the DOI and publication details.
+
+Do not invent missing bibliographic information.
+
+If the full text is unavailable, clearly distinguish what was verified from the abstract or metadata and what was established from full-text reading.
+
+## 2.6 Literature synthesis
+
+Do not write a collection of disconnected paper summaries.
+
+Compare the research.
+
+Identify:
+
+- Findings that agree.
+- Findings that contradict each other.
+- Differences in sample selection.
+- Differences in return-measurement methodologies.
+- Differences in investor categories.
+- Differences in market structure.
+- Limitations of existing research.
+- Unanswered questions specific to Indian IPOs.
+
+Build a research-gap matrix.
+
+Each proposed research gap must be supported by actual literature.
+
+## 2.7 Research deliverables before coding
+
+Before proceeding, create:
+
+- `research/literature/literature_review.md`
+- `research/literature/paper_database.csv`
+- `research/literature/research_gap_matrix.md`
+- `research/literature/verified_references.bib`
+- `research/methodology/research_questions.md`
+- `research/methodology/hypotheses.md`
+- `research/methodology/initial_methodology.md`
+- `research/data/source_inventory.md`
+- `research/data/feasibility_report.md`
+
+Also create a concise research-readiness report.
+
+It must answer:
+
+1. What has existing research already established?
+2. What exactly is the research gap?
+3. What can be measured using actual Indian market data?
+4. What cannot be directly observed?
+5. Which hypotheses can genuinely be tested?
+6. Which methodology is appropriate?
+7. What is required to make a defensible counterfactual estimate?
+
+Only proceed when these questions have been addressed.
+
+---
+
+# 3. RESEARCH METHODOLOGY AND SCIENTIFIC VALIDITY
+
+The research engine is the most important part of this project.
+
+Do not begin by selecting machine-learning algorithms.
+
+Begin with the economic mechanism and the available evidence.
+
+## 3.1 Establish variable definitions
+
+Create a formal variable dictionary.
+
+Every variable must have:
+
+- Name.
+- Symbol.
+- Definition.
+- Unit.
+- Frequency.
+- Source.
+- Transformation.
+- Expected relationship.
+- Missing-data treatment.
+
+Clearly distinguish:
+
+**Observed variables**
+- Historical prices.
+- Traded volume.
+- Traded value.
+- Delivery quantity.
+- IPO offer price.
+- Listing price.
+- Investor-category allocation.
+- Subscription data.
+- Market index returns.
+
+**Estimated variables**
+- Selling-pressure proxy.
+- Abnormal turnover.
+- Expected return.
+- Price sensitivity.
+- Counterfactual price.
+- Uncertainty intervals.
+
+Never label an estimated variable as directly observed.
+
+## 3.2 Historical IPO performance
+
+Calculate:
+
+- Issue-to-listing return.
+- Listing open-to-close return.
+- Listing high-to-low range.
+- Daily return.
+- Cumulative return.
+- 5-session return.
+- 10-session return.
+- 20-session return.
+- 30-session return.
+- 60-session return.
+- 90-session return.
+- 180-session return.
+- 1-year return, where data permits.
+- Market-adjusted returns.
+- Sector-adjusted returns.
+- Rolling volatility.
+- Maximum drawdown.
+- Recovery periods.
+
+Use actual trading sessions, not arbitrary calendar-day offsets.
+
+Clearly distinguish:
+
+- Issue price.
+- Listing opening price.
+- Listing closing price.
+- Subsequent adjusted closing price.
+
+Use a documented convention for all return calculations.
+
+## 3.3 Listing gain
+
+Use:
+
+Listing Gain = (Listing Opening Price - Issue Price) / Issue Price
+
+Also calculate listing close return separately.
+
+Do not treat listing gains as the same thing as listing-day returns.
+
+## 3.4 Abnormal returns
+
+Implement and compare appropriate methods.
+
+### Market-adjusted returns
+
+AR(i,t) = R(i,t) - R(m,t)
+
+### Cumulative abnormal returns
+
+CAR(i,T) = Σ AR(i,t)
+
+### Buy-and-hold abnormal returns
+
+BHAR(i,T) = Π(1 + R(i,t)) - Π(1 + R(m,t))
+
+### Relative wealth
+
+RW(i,T) = Π(1 + R(i,t)) / Π(1 + R(m,t))
+
+Use appropriate benchmark indices.
+
+Potential benchmarks:
+
+- NIFTY 50.
+- NIFTY 500.
+- Relevant NIFTY sector indices.
+
+Use the best available benchmark for each company and document the selection.
+
+Investigate the known statistical problems associated with long-run abnormal-return measurement.
+
+Compare mean and median returns.
+
+Consider calendar-time portfolio approaches and matched-company benchmarks where appropriate.
+
+## 3.5 Selling-pressure estimation
+
+This is the core research challenge.
+
+Do not assume all IPO volume represents retail exits.
+
+Do not assume daily delivery quantity represents net retail selling.
+
+Do not invent investor-level selling data.
+
+Investigate which sources provide actual investor-category transaction or exit information.
+
+Potential inputs include:
+
+- SEBI investor-category exit statistics.
+- Retail allocation.
+- Retail subscription.
+- Listing gains.
+- Free-float shares.
+- Abnormal volume.
+- Turnover relative to free float.
+- Delivery quantity.
+- Delivery percentage.
+- Liquidity conditions.
+- Price reversal.
+- Trading intensity.
+- Intraday data, if reliably available.
+
+Construct multiple candidate proxies rather than immediately relying on one.
+
+Evaluate their economic interpretation and empirical validity.
+
+Document the difference between:
+
+1. Retail allocation.
+2. Retail participation.
+3. Retail selling.
+4. Overall market turnover.
+5. Net selling pressure.
+6. Price impact.
+
+These are not interchangeable concepts.
+
+If exact company-specific investor-category selling data is unavailable, construct an explicitly labelled estimated proxy or aggregate calibration framework.
+
+Never claim that it reveals actual company-specific retail exits.
+
+## 3.6 Liquidity analysis
+
+Investigate and implement appropriate metrics.
+
+Potential measures:
+
+- Amihud illiquidity.
+- Turnover ratio.
+- Relative trading volume.
+- Abnormal turnover.
+- High-low range.
+- Realised volatility.
+- Trading-value intensity.
+- Delivery percentage.
+- Bid-ask spread, only where reliable observations exist.
+
+Explain the limitations of each metric.
+
+Do not calculate a measure using unavailable fields or substitute arbitrary values.
+
+## 3.7 Statistical relationship analysis
+
+Estimate relationships between:
+
+- Selling-pressure proxies.
+- Abnormal returns.
+- Trading volume.
+- Liquidity.
+- Volatility.
+- Listing gains.
+- Subscription levels.
+- Market returns.
+- Sector returns.
+
+Possible baseline specification:
+
+AR(i,t) = α + β1 PressureProxy(i,t) + β2 MarketReturn(t) + β3 SectorReturn(t) + β4 Liquidity(i,t) + β5 Volatility(i,t) + μ(i) + ε(i,t)
+
+The exact specification must be justified after studying the data.
+
+Consider:
+
+- Panel regression.
+- Company fixed effects.
+- Time fixed effects.
+- Heteroskedasticity-robust standard errors.
+- Clustered errors where justified.
+- Alternative specifications.
+- Multicollinearity.
+- Stationarity where relevant.
+- Residual diagnostics.
+- Outlier sensitivity.
+
+Do not automatically interpret correlation or regression coefficients as causal evidence.
+
+Investigate endogeneity and reverse causality.
+
+For example, falling prices can influence selling behaviour just as selling behaviour can influence prices.
+
+Discuss this explicitly.
+
+## 3.8 Counterfactual valuation framework
+
+The central analytical component is the IPO Exit Pressure & Counterfactual Valuation Model.
+
+The model should estimate how a historical price trajectory might differ under alternative selling-pressure assumptions.
+
+The baseline must be economically and statistically defensible.
+
+Investigate candidate approaches such as:
+
+- Structural price-impact models.
+- Regression-based expected returns.
+- Liquidity-adjusted return models.
+- Market-adjusted counterfactuals.
+- Matched IPO comparisons.
+- Scenario-based simulations.
+- Bootstrap estimation.
+
+A candidate structural formulation may be:
+
+Δlog(P(i,t)) = μ(i,t) - λ(i)Q(i,t) + ε(i,t)
+
+Where:
+
+- P(i,t) is the stock price.
+- μ(i,t) represents expected return components.
+- λ(i) is price sensitivity.
+- Q(i,t) is estimated selling-pressure intensity.
+- ε(i,t) is the unexplained component.
+
+A corresponding hypothetical scenario may be:
+
+log(P_CF(i,t)) = log(P_BASE(i,t)) + λ(i)[Q_BASE(i,t) - Q_CF(i,t)]
+
+These equations are candidates for investigation, not pre-approved final models.
+
+You must determine:
+
+- Whether the variables can actually be estimated.
+- Whether the model assumptions are reasonable.
+- Whether the parameters are identifiable.
+- Whether the model produces economically sensible outputs.
+- Whether the model can be validated.
+- Whether a simpler alternative is preferable.
+
+If the proposed model cannot be justified, reject it and document a better approach.
+
+Do not force a particular equation into the paper.
+
+## 3.9 Scenario simulation
+
+Provide multiple scenarios:
+
+1. Observed historical trajectory.
+2. Reduced estimated selling pressure.
+3. Baseline estimated selling pressure.
+4. Increased estimated selling pressure.
+5. User-defined scenario.
+
+The user should be able to change:
+
+- Pressure intensity.
+- Pressure reduction percentage.
+- Pressure duration.
+- Liquidity sensitivity.
+- Simulation horizon.
+- Relevant model parameters.
+
+Scenario values must be bounded and explained.
+
+The simulation should be reproducible.
+
+Do not arbitrarily increase stock prices when the user reduces selling pressure.
+
+The result must follow the implemented mathematical model.
+
+## 3.10 Uncertainty estimation
+
+Provide:
+
+- Parameter uncertainty.
+- Bootstrap intervals.
+- Scenario uncertainty.
+- Model sensitivity.
+- Alternative model comparisons.
+
+Where appropriate, display:
+
+- Central estimate.
+- Lower confidence or prediction bound.
+- Upper confidence or prediction bound.
+
+Use correct terminology: confidence intervals and prediction intervals are not the same thing.
+
+Do not claim that an uncertainty interval represents the true counterfactual range unless its assumptions justify that interpretation.
+
+## 3.11 Validation and accuracy
+
+Accuracy must be measured, not advertised.
+
+Create three separate validation layers.
+
+### Layer A: Historical return prediction
+
+Evaluate the ability to predict observable future market outcomes.
+
+Metrics:
+
+- MAE.
+- RMSE.
+- Directional accuracy.
+- Out-of-sample performance.
+- Prediction interval coverage.
+
+### Layer B: Price-impact estimation
+
+Investigate whether estimated price sensitivity is supported by observed data.
+
+Evaluate:
+
+- Parameter stability.
+- Residual diagnostics.
+- Liquidity controls.
+- Alternative specifications.
+- Out-of-sample behaviour.
+
+### Layer C: Counterfactual robustness
+
+Since the true no-selling-pressure historical price is unobservable, do not claim conventional prediction accuracy for the counterfactual itself.
+
+Evaluate:
+
+- Sensitivity to assumptions.
+- Alternative pressure-proxy definitions.
+- Model dependence.
+- Bootstrap stability.
+- Matched-company comparisons.
+- Placebo tests, where appropriate.
+- Plausibility under known historical conditions.
+
+Use chronological splits and walk-forward validation.
+
+Never leak future data into training or estimation.
+
+Use appropriate baselines.
+
+The most complex model is not automatically the best model.
+
+---
+
+# 4. DATASET CONSTRUCTION — HIGHEST PRIORITY
+
+The dataset must be genuine, documented, complete enough for its intended use and reproducible.
+
+Do not start with random companies and attempt to find whatever data is convenient.
+
+Start with the eligible IPO universe, establish data availability and then select the featured sample.
+
+## 4.1 Initial sample
+
+Target 15–20 Indian mainboard IPOs.
+
+Include diversity across:
+
+- Industries.
+- IPO sizes.
+- Listing gains.
+- Listing discounts.
+- Subscription levels.
+- Market conditions.
+- Subsequent performance.
+- Liquidity profiles.
+
+Do not select only successful IPOs.
+
+Do not remove failed or delisted companies merely because their data is inconvenient.
+
+Record the reason for every exclusion.
+
+## 4.2 Primary data sources
+
+Prioritise:
+
+### NSE
+- Historical equity bhavcopy.
+- Security-wise deliverable positions.
+- Historical price data.
+- IPO issue information.
+- Corporate announcements.
+- Index data.
+- Security master information.
+
+### BSE
+- Historical market data.
+- IPO issue details.
+- Listing information.
+- Corporate announcements.
+- Historical trading data.
+
+### SEBI
+- Investor-category statistics.
+- IPO investor-behaviour studies.
+- Regulatory publications.
+- Relevant primary-market information.
+
+### Company documents
+- DRHP.
+- RHP.
+- Prospectus.
+- Annual reports.
+- Financial statements.
+- Shareholding disclosures.
+- Corporate announcements.
+
+### Additional providers
+
+Investigate additional providers only when necessary.
+
+Possible candidates include:
+
+- Official exchange APIs or data products.
+- Licensed financial-data services.
+- Yahoo Finance for supplementary historical cross-checks where appropriate.
+- Other legitimate data providers.
+
+Do not assume a free endpoint is authorised for unlimited scraping or redistribution.
+
+Document licensing and access restrictions.
+
+## 4.3 Required IPO metadata
+
+For every featured company, collect:
+
+- Legal name.
+- Display name.
+- Trading symbol.
+- ISIN.
+- Exchange.
+- Sector.
+- Industry.
+- IPO opening date.
+- IPO closing date.
+- Listing date.
+- Issue price.
+- Price band.
+- Issue size.
+- Fresh issue value.
+- Offer-for-sale value.
+- Post-issue share count.
+- Retail allocation.
+- QIB allocation.
+- NII allocation.
+- Anchor allocation.
+- Retail subscription.
+- QIB subscription.
+- NII subscription.
+- Total subscription.
+- Listing opening price.
+- Listing high.
+- Listing low.
+- Listing closing price.
+
+## 4.4 Daily market data
+
+For every selected company, collect all available relevant historical observations.
+
+Fields:
+
+- Date.
+- Open.
+- High.
+- Low.
+- Close.
+- Adjusted close, where supported.
+- Traded volume.
+- Traded value.
+- Number of trades.
+- Delivery quantity.
+- Delivery percentage.
+- Circuit limits, where available.
+- Corporate-action information.
+
+Collect corresponding market benchmark and sector benchmark data.
+
+Preserve the original raw files.
+
+Do not overwrite raw source data during processing.
+
+## 4.5 Fundamental data
+
+Collect relevant information from official documents:
+
+- Revenue.
+- EBITDA.
+- Operating profit.
+- Net profit.
+- Total assets.
+- Total liabilities.
+- Borrowings.
+- Net worth.
+- EPS.
+- P/E.
+- ROE.
+- ROCE.
+- Promoter shareholding.
+- Pre-issue ownership.
+- Post-issue ownership.
+- Fresh issue utilisation.
+- Offer-for-sale component.
+
+Document reporting period, accounting basis, units and source.
+
+## 4.6 Dataset time coverage
+
+Prefer multiple years of historical IPO observations, subject to availability and data quality.
+
+For each IPO, collect as much post-listing history as available.
+
+Do not give every company the same arbitrary start or end date.
+
+Record actual observation coverage.
+
+Use actual exchange trading sessions.
+
+## 4.7 Dataset schema
+
+Design a clean relational or otherwise well-documented data architecture.
+
+Suggested entities:
+
+- `companies`
+- `ipos`
+- `ipo_allocations`
+- `ipo_subscriptions`
+- `daily_prices`
+- `daily_delivery`
+- `market_indices`
+- `sector_indices`
+- `financial_statements`
+- `corporate_actions`
+- `selling_pressure_inputs`
+- `selling_pressure_estimates`
+- `model_parameters`
+- `simulation_runs`
+- `data_sources`
+- `data_quality_reports`
+
+Use stable company and security identifiers.
+
+Avoid joining datasets only by company display name.
+
+## 4.8 Data provenance
+
+Every data record or dataset must have a traceable source.
+
+Maintain:
+
+- Source name.
+- Source URL.
+- Provider.
+- Retrieval timestamp.
+- Observation date.
+- Data period.
+- Original file name.
+- Checksum.
+- Processing version.
+- Validation status.
+- Licence or usage notes.
+
+Create a source manifest.
+
+The website must be able to show where important information originated.
+
+## 4.9 Data quality checks
+
+Implement automated validation for:
+
+- Duplicate records.
+- Missing dates.
+- Missing trading sessions.
+- Invalid OHLC relationships.
+- Negative values.
+- Abnormal prices.
+- Incorrect symbols.
+- Incorrect ISIN mappings.
+- Missing benchmark observations.
+- Corporate-action discontinuities.
+- Adjusted-price errors.
+- Incorrect units.
+- Inconsistent financial periods.
+- Unexpected volume spikes.
+- Survivorship bias.
+
+Create a per-company completeness report.
+
+Missing values must be disclosed.
+
+Never fill unavailable observations with arbitrary numbers.
+
+If a metric cannot be calculated, show that it is unavailable and explain why.
+
+## 4.10 Company-selection report
+
+Create a documented table containing:
+
+- Company.
+- Symbol.
+- Sector.
+- Listing date.
+- Listing gain.
+- Data coverage.
+- Availability of investor-category information.
+- Availability of delivery information.
+- Availability of financial information.
+- Inclusion status.
+- Reason for inclusion or exclusion.
+
+The selection process must be reproducible.
+
+## 4.11 Real company logos
+
+Use actual company logos.
+
+Preferred sources:
+
+1. Official company website.
+2. Official company media kit.
+3. Official investor relations material.
+4. Appropriately licensed image sources.
+
+Do not generate company logos.
+
+Do not use arbitrary logo aggregators without verification.
+
+Maintain a logo manifest containing:
+
+- Company.
+- Logo file.
+- Original source.
+- Attribution or licensing information.
+- Verification status.
+
+Use consistent display dimensions without distorting the original logo.
+
+Provide an unobtrusive fallback when a legitimate logo cannot be obtained.
+
+---
+
+# 5. WEBSITE PRODUCT REQUIREMENTS
+
+The website is a core deliverable, not an optional presentation layer.
+
+It must function as a proper financial research application.
+
+## 5.1 Design philosophy
+
+The design must look like a serious financial analytics and research product.
+
+Avoid the generic AI-generated SaaS dashboard aesthetic.
+
+No excessive rounded cards.
+
+No excessive shadows.
+
+No colourful gradients.
+
+No unnecessary decorative illustrations.
+
+No random floating icons.
+
+No glowing buttons.
+
+No excessive bold headings.
+
+No oversized empty hero sections.
+
+No generic AI-style slogans.
+
+No unnecessary animations.
+
+No clutter.
+
+Use real content and data to create visual interest.
+
+The design should feel deliberate, restrained and professionally designed.
+
+## 5.2 Light-theme visual system
+
+Use light theme throughout.
+
+Suggested palette:
+
+| Purpose | Colour |
+|---|---|
+| Main background | #F7F7F3 |
+| Surface | #FFFFFF |
+| Primary text | #292D2C |
+| Secondary text | #747B75 |
+| Primary accent | #315B48 |
+| Deep teal | #145C59 |
+| Positive | #28734F |
+| Negative | #B34A45 |
+| Light section background | #E9EFED |
+| Border | #E5E7E1 |
+
+Use these as starting tokens, not rigid restrictions.
+
+Typography:
+
+- A professional sans-serif for interface navigation and controls.
+- A suitable editorial typeface for research content.
+- Tabular numerals for prices and financial statistics.
+- Clear hierarchy.
+- Comfortable line length.
+- Consistent spacing.
+
+Charts should use a limited and consistent palette.
+
+Positive and negative performance should be distinguishable without relying only on colour.
+
+## 5.3 Reference PDF styling
+
+A five-page PDF will be provided as a visual reference.
+
+Inspect all pages before designing the paper.
+
+Preserve its visual characteristics:
+
+- White background.
+- Two-column editorial layout.
+- Muted teal section headers.
+- Light grey-green section bands.
+- Charcoal body text.
+- Restrained tables.
+- Numbered figures.
+- Numbered references.
+- Structured research sections.
+
+Improve:
+
+- Paragraph spacing.
+- Typography.
+- Line wrapping.
+- Table alignment.
+- Mathematical typesetting.
+- Chart labelling.
+- Citation consistency.
+- Academic hierarchy.
+
+Do not introduce thick left-side paragraph lines.
+
+Do not put every paragraph inside a coloured box.
+
+Do not overuse bold text.
+
+Do not create a generic colourful LaTeX template.
+
+The final paper should clearly resemble the visual identity of the supplied document while being more academically polished.
+
+## 5.4 Website navigation
+
+Primary navigation:
+
+- Overview
+- IPO Universe
+- Company Research
+- Simulation Lab
+- Methodology
+- Research Paper
+- Data & Sources
+
+Use a compact, consistent navigation system.
+
+Make navigation intuitive.
+
+Avoid excessive nested menus.
+
+## 5.5 Overview page
+
+The overview should immediately communicate the scope of the research.
+
+Display only metrics that can be calculated from actual validated data.
+
+Potential metrics:
+
+- IPOs analysed.
+- Featured companies.
+- Observation period.
+- Median listing return.
+- Mean listing return.
+- Median 30-day abnormal return.
+- Median 90-day abnormal return.
+- Number of positive aftermarket performers.
+- Number of negative aftermarket performers.
+- Dataset completeness.
+
+Include:
+
+### Chart 1: IPO listing performance
+
+Distribution of listing gains across the featured IPOs.
+
+### Chart 2: Aftermarket performance
+
+Historical cumulative-return trajectories.
+
+### Chart 3: Sector comparison
+
+Comparison of median aftermarket performance by sector.
+
+### Chart 4: Listing gains versus subsequent performance
+
+Scatter plot showing listing return against selected subsequent return horizons.
+
+### Chart 5: Benchmark comparison
+
+IPO performance versus relevant market benchmarks.
+
+### Chart 6: Selling-pressure proxy
+
+Show only genuinely available or properly estimated pressure-related observations.
+
+Do not display invented aggregate statistics.
+
+Every chart must include:
+
+- Descriptive title.
+- Axis labels.
+- Units.
+- Legend.
+- Time period.
+- Source or calculation reference.
+- Relevant methodological note.
+
+## 5.6 IPO universe page
+
+Build a professional research table.
+
+Columns:
+
+- Company logo.
+- Company name.
+- Symbol.
+- Sector.
+- Listing date.
+- Issue price.
+- Listing gain.
+- 30-day return.
+- 90-day return.
+- 180-day return.
+- Latest available return.
+- Data completeness.
+
+Include:
+
+- Search.
+- Sorting.
+- Sector filter.
+- Year filter.
+- Listing-gain filter.
+- IPO-size filter.
+- Performance filter.
+- Pagination or sensible virtualization.
+
+Use actual company logos.
+
+Use proper empty states.
+
+Do not make the table unnecessarily colourful.
+
+Clicking a company should open its dedicated research page.
+
+## 5.7 Company research page
+
+Every featured company must have its own detailed page.
+
+### Header
+
+Display:
+
+- Official logo.
+- Company name.
+- Trading symbol.
+- Sector.
+- Exchange.
+- Listing date.
+- Issue price.
+
+### Section A: Company overview
+
+- Business description.
+- Industry.
+- IPO details.
+- Relevant company background.
+
+Use sourced information.
+
+### Section B: IPO information
+
+Display:
+
+- Issue size.
+- Fresh issue.
+- Offer for sale.
+- Price band.
+- Issue price.
+- Subscription statistics.
+- Investor-category allocation.
+
+### Section C: Historical price performance
+
+Interactive chart with:
+
+- Open.
+- High.
+- Low.
+- Close.
+- Volume.
+
+Allow the user to switch between:
+
+- Actual price.
+- Percentage return.
+- Indexed performance.
+- Trading volume.
+- Delivery quantity.
+- Delivery percentage.
+
+Where relevant, allow benchmark comparison.
+
+### Section D: Aftermarket analysis
+
+Display:
+
+- Listing-day performance.
+- Daily returns.
+- Cumulative returns.
+- Abnormal returns.
+- Rolling volatility.
+- Maximum drawdown.
+- Trading activity.
+- Liquidity metrics.
+
+### Section E: Selling-pressure analysis
+
+Show:
+
+- Directly observed inputs.
+- Estimated proxies.
+- Proxy construction.
+- Available investor-category information.
+- Data limitations.
+
+Clearly distinguish observed and estimated information.
+
+### Section F: Counterfactual analysis
+
+Display actual historical price and model-generated hypothetical trajectories.
+
+Show:
+
+- Historical baseline.
+- Lower-pressure scenario.
+- Higher-pressure scenario.
+- Central estimate.
+- Uncertainty range.
+
+Show the model version and assumptions.
+
+### Section G: Model diagnostics
+
+Include:
+
+- Estimation period.
+- Model specification.
+- Sample size.
+- Validation metrics.
+- Residual diagnostics.
+- Sensitivity results.
+- Limitations.
+
+### Section H: Sources
+
+Provide actual source links and retrieval dates.
+
+## 5.8 Simulation Lab
+
+This is the signature feature of the website.
+
+It should receive particular attention during design and testing.
+
+Build a dedicated interactive simulation workspace.
+
+### Simulation inputs
+
+- Company selector.
+- Historical period.
+- Simulation horizon.
+- Selling-pressure scenario.
+- Pressure reduction.
+- Pressure increase.
+- Pressure duration.
+- Liquidity sensitivity.
+- Model selection.
+- Other justified model parameters.
+
+### Main chart
+
+Display:
+
+1. Actual historical price.
+2. Baseline estimated trajectory.
+3. Reduced-pressure scenario.
+4. Increased-pressure scenario.
+5. Uncertainty band.
+
+Use clearly different but restrained line styles.
+
+Make the chart interactive.
+
+Allow hover inspection.
+
+Provide clear date and price information.
+
+Allow switching between price and indexed-return views.
+
+### Supporting charts
+
+- Estimated selling-pressure intensity.
+- Price difference over time.
+- Cumulative abnormal returns.
+- Scenario comparison.
+- Liquidity and trading activity.
+- Sensitivity analysis.
+
+### Scenario comparison table
+
+Show:
+
+- Scenario.
+- Assumed pressure.
+- Estimated terminal price.
+- Difference from baseline.
+- Percentage difference.
+- Uncertainty range.
+
+Every result must come from the actual simulation engine.
+
+Do not hardcode outputs.
+
+### Explainability
+
+Provide a collapsible methodology panel showing:
+
+- Model equation.
+- Input definitions.
+- Estimated parameters.
+- Assumptions.
+- Data source.
+- Model version.
+- Validation information.
+
+Users must understand how the result was generated.
+
+### Simulation reproducibility
+
+Every simulation should store:
+
+- Company.
+- Dataset version.
+- Model version.
+- Parameters.
+- Scenario configuration.
+- Execution timestamp.
+- Results.
+
+Allow the user to reproduce a previous simulation.
+
+Provide export functionality where appropriate.
+
+## 5.9 Methodology page
+
+Create a detailed research methodology page.
+
+Include:
+
+- Research question.
+- Hypotheses.
+- Sample construction.
+- Variable definitions.
+- Data sources.
+- Return calculations.
+- Benchmark selection.
+- Selling-pressure estimation.
+- Liquidity estimation.
+- Model equations.
+- Counterfactual framework.
+- Validation.
+- Statistical uncertainty.
+- Known limitations.
+
+Explain technical concepts in understandable language without sacrificing accuracy.
+
+## 5.10 Data and sources page
+
+Display:
+
+- Source inventory.
+- Dataset coverage.
+- Company coverage.
+- Data retrieval dates.
+- Missing observations.
+- Validation results.
+- Source links.
+- Data-quality warnings.
+- Licensing notes.
+
+Users should be able to inspect the provenance of important information.
+
+## 5.11 Research paper page
+
+Provide:
+
+- Full research title.
+- Abstract.
+- Authors.
+- Version.
+- Last updated date.
+- Research summary.
+- Methodology summary.
+- PDF download.
+- Bibliography.
+- Relevant source links.
+- LaTeX source repository reference, if appropriate.
+
+Only show final empirical conclusions once the research has been completed.
+
+---
+
+# 6. WEBSITE VISUAL QUALITY AND PLAYWRIGHT AUDIT
+
+This is mandatory.
+
+Do not simply write frontend code and assume the UI is good.
+
+Use Playwright to run the actual website in a browser.
+
+Inspect the rendered interface visually.
+
+Iterate until it meets the quality standard.
+
+## 6.1 Playwright setup
+
+Install Playwright and required browser dependencies.
+
+Use it for:
+
+- Browser automation.
+- Page navigation.
+- Screenshot capture.
+- Functional testing.
+- Responsive testing.
+- Interaction testing.
+- Console-error detection.
+- Network-error inspection.
+
+## 6.2 Mandatory page inspection
+
+Inspect:
+
+1. Overview page.
+2. IPO universe.
+3. Individual company page.
+4. Simulation Lab.
+5. Methodology.
+6. Data and Sources.
+7. Research Paper.
+8. Navigation and error states.
+
+## 6.3 Screenshot review
+
+Capture screenshots at:
+
+- Desktop: 1440 × 900.
+- Laptop: 1366 × 768.
+- Tablet: approximately 768 px wide.
+- Mobile: 390 × 844.
+
+Review:
+
+- Typography.
+- Spacing.
+- Alignment.
+- Chart readability.
+- Table overflow.
+- Navigation.
+- Responsive behaviour.
+- Empty space.
+- Visual hierarchy.
+- Contrast.
+- Logo sizing.
+- Content density.
+
+Do not accept the first implementation.
+
+## 6.4 Visual iteration
+
+Use this loop:
+
+1. Run the application.
+2. Open it through Playwright.
+3. Capture screenshots.
+4. Inspect the screenshots.
+5. Identify concrete design problems.
+6. Fix the problems.
+7. Capture new screenshots.
+8. Compare the improvements.
+9. Repeat.
+
+Do at least two substantive visual-review and improvement rounds.
+
+Do not make arbitrary changes merely to claim multiple iterations.
+
+Maintain a short visual QA log.
+
+## 6.5 Functional browser testing
+
+Test:
+
+- Navigation.
+- Company selection.
+- Search.
+- Filters.
+- Sorting.
+- Chart controls.
+- Simulation parameters.
+- Simulation execution.
+- Scenario comparison.
+- Data-source links.
+- Export functionality.
+- Responsive menus.
+
+Check for:
+
+- JavaScript errors.
+- Broken images.
+- Failed API calls.
+- Missing assets.
+- Overflow.
+- Broken layouts.
+- Incorrect numerical formatting.
+
+The deployed application must receive a final Playwright audit as well.
+
+---
+
+# 7. TECHNOLOGY STACK — USE THE BEST SUITABLE OPTIONS
+
+You are free to install dependencies and select the most appropriate stack.
+
+Do not restrict the project to a predetermined technology stack.
+
+Prioritise reliability, performance, maintainability and ease of deployment.
+
+Recommended starting architecture:
+
+## 7.1 Frontend
+
+Consider:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- A well-maintained charting library.
+- Accessible component primitives.
+
+Alternative frameworks are acceptable if they offer a clear advantage.
+
+Build custom components and a coherent design system.
+
+Do not assemble the entire interface from generic template components.
+
+## 7.2 Backend
+
+Consider:
+
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+
+The backend should own financial calculations and simulation logic.
+
+The frontend must not duplicate financial formulas.
+
+## 7.3 Research and modelling
+
+Consider:
+
+- NumPy.
+- Pandas.
+- SciPy.
+- Statsmodels.
+- Scikit-learn.
+- Appropriate bootstrap and statistical libraries.
+
+Use machine learning only when justified by the research.
+
+Do not use XGBoost, Random Forest, LSTM or other algorithms simply because they sound sophisticated.
+
+A well-specified statistical model may be preferable.
+
+## 7.4 Database
+
+Consider:
+
+- PostgreSQL.
+- SQLite for local research workflows.
+- A suitable managed database for deployment.
+
+Use migrations.
+
+Define clear schemas.
+
+Maintain data versioning.
+
+## 7.5 Charts
+
+Select a library that supports:
+
+- Historical time-series.
+- Multiple series.
+- Interactive tooltips.
+- Zooming.
+- Scenario bands.
+- Responsive rendering.
+- Large datasets.
+- Exporting where appropriate.
+
+The visual quality of the charts matters.
+
+## 7.6 Architecture
+
+Keep the following independent:
+
+1. Data acquisition.
+2. Data validation.
+3. Data processing.
+4. Feature engineering.
+5. Statistical analysis.
+6. Model estimation.
+7. Counterfactual simulation.
+8. Validation.
+9. API.
+10. Frontend.
+
+Avoid tightly coupling the research engine to the website.
+
+The research engine should be usable independently.
+
+---
+
+# 8. ACADEMIC RESEARCH PAPER — LATEX
+
+The research paper is equally important as the website.
+
+It must be a genuine academic document.
+
+It must not read like an AI-generated essay.
+
+## 8.1 Paper title
+
+**Beyond Listing-Day Gains: Retail IPO Selling Behaviour and Long-Term Stock Performance in India**
+
+Research framework: IPO Exit Pressure & Counterfactual Valuation Model.
+
+## 8.2 Paper type
+
+Develop an original empirical research paper with a substantial critical literature review.
+
+The document should include both:
+
+- Existing academic research.
+- Original analysis based on the constructed Indian IPO dataset.
+
+Do not write empirical results before running the actual analysis.
+
+## 8.3 Writing standard
+
+Use formal, precise academic language.
+
+Avoid:
+
+- Marketing language.
+- Promotional claims.
+- Generic introductions.
+- Repetitive explanations.
+- Unsupported claims.
+- Excessive section summaries.
+- Artificially inflated word counts.
+- Unnecessary bold text.
+- AI-style phrases.
+- Repeated formulaic transitions.
+
+Write like an actual finance research manuscript.
+
+Every argument should have a purpose.
+
+Critically analyse previous studies rather than merely summarising them.
+
+Clearly distinguish:
+
+- Established findings.
+- Our research hypotheses.
+- Our observed empirical results.
+- Our model estimates.
+- Our interpretations.
+- Our limitations.
+
+## 8.4 Mandatory paper structure
+
+### Title page
+
+- Research title.
+- Author.
+- Affiliation, if appropriate.
+- Date.
+- Version.
+
+### Abstract
+
+Summarise:
+
+- Research problem.
+- Motivation.
+- Data.
+- Methodology.
+- Main findings.
+- Contribution.
+- Limitations.
+
+Do not invent findings.
+
+### Keywords
+
+Use relevant finance and econometrics terms.
+
+### 1. Introduction
+
+Discuss:
+
+- Indian IPO market context.
+- Listing-day gains.
+- Retail investor behaviour.
+- Aftermarket price discovery.
+- Selling pressure.
+- Long-term performance.
+- Research motivation.
+
+### 2. Background
+
+Explain the institutional and market structure of Indian IPOs.
+
+Discuss:
+
+- IPO allocation.
+- Investor categories.
+- Listing process.
+- Retail participation.
+- Aftermarket trading.
+
+### 3. Literature Review
+
+Organise thematically.
+
+Critically compare:
+
+- IPO underpricing research.
+- Retail investor behaviour.
+- IPO flipping.
+- Market liquidity.
+- Price impact.
+- Long-run IPO performance.
+- Counterfactual and event-study methods.
+
+### 4. Research Gap
+
+Identify a specific, evidence-supported gap.
+
+Explain why existing research does not fully answer the proposed question.
+
+### 5. Research Questions and Hypotheses
+
+State each hypothesis precisely.
+
+Make sure each can be tested using the actual dataset.
+
+### 6. Dataset and Sample Construction
+
+Explain:
+
+- Eligible IPO universe.
+- Sample-selection rules.
+- Featured companies.
+- Observation periods.
+- Data sources.
+- Data availability.
+- Exclusion criteria.
+- Missing values.
+- Data-quality controls.
+
+### 7. Variable Definitions
+
+Provide a proper variable table.
+
+### 8. Methodology
+
+Explain:
+
+- Return calculations.
+- Benchmark-adjusted returns.
+- Liquidity metrics.
+- Selling-pressure proxies.
+- Regression specifications.
+- Counterfactual framework.
+- Estimation techniques.
+
+### 9. Mathematical Framework
+
+Use properly typeset equations.
+
+Define every symbol.
+
+Explain assumptions and parameter estimation.
+
+### 10. Empirical Results
+
+Present only actual computed results.
+
+Include:
+
+- Descriptive statistics.
+- Return distributions.
+- Company-level analysis.
+- Regression results.
+- Liquidity analysis.
+- Selling-pressure analysis.
+
+### 11. Counterfactual Simulation
+
+Explain:
+
+- Baseline.
+- Alternative scenarios.
+- Parameter selection.
+- Price trajectories.
+- Sensitivity.
+- Uncertainty.
+
+### 12. Model Validation
+
+Present:
+
+- Historical prediction validation.
+- Price-impact validation.
+- Counterfactual robustness.
+- Alternative specifications.
+- Diagnostics.
+
+### 13. Robustness Checks
+
+Investigate:
+
+- Alternative benchmarks.
+- Different return horizons.
+- Alternative proxy definitions.
+- Outliers.
+- Market regimes.
+- Sample composition.
+- Alternative model specifications.
+
+### 14. Discussion
+
+Interpret results in the context of previous research.
+
+Discuss what is supported and what is not.
+
+### 15. Limitations
+
+Discuss:
+
+- Investor-level data limitations.
+- Proxy measurement error.
+- Endogeneity.
+- Counterfactual identification.
+- Market microstructure limitations.
+- Sample size.
+- Data availability.
+- Model assumptions.
+
+### 16. Conclusion
+
+Answer the original research questions.
+
+Do not overstate the implications.
+
+### References
+
+Verified academic and institutional references.
+
+### Appendices
+
+Include:
+
+- Additional tables.
+- Equations.
+- Variable definitions.
+- Model specifications.
+- Robustness results.
+- Data-source details.
+
+## 8.5 LaTeX visual styling
+
+The supplied five-page PDF is the primary visual reference.
+
+Reproduce its visual language professionally.
+
+### Layout
+
+- White page background.
+- Editorial two-column composition for suitable sections.
+- Single-column layout for complex equations, wide tables and detailed results where necessary.
+- Consistent margins.
+- Good line length.
+- Professional spacing.
+
+### Colour
+
+Use:
+
+- Dark charcoal body text.
+- Restrained muted teal.
+- Very light grey-green section bands.
+- Light grey table rules.
+- White background.
+
+Avoid a colourful paper.
+
+### Typography
+
+Use professional academic typography.
+
+Select a readable serif body font and a consistent sans-serif heading style if appropriate.
+
+Maintain proper hierarchy.
+
+### Paragraph styling
+
+- No thick left-side paragraph borders.
+- No coloured boxes around ordinary paragraphs.
+- No excessive bolding.
+- No cramped text.
+- No awkward word spacing.
+- Proper paragraph spacing.
+- Consistent alignment.
+
+### Tables
+
+Use professional table rules.
+
+Avoid excessive grid lines.
+
+Keep columns aligned.
+
+Use proper table captions.
+
+### Figures
+
+Use actual research data.
+
+Charts must have:
+
+- Correct units.
+- Legible labels.
+- Appropriate legends.
+- Numbered captions.
+- Source notes.
+- Consistent colours.
+
+### Equations
+
+Use LaTeX mathematical notation.
+
+Number equations where referenced.
+
+Define variables immediately.
+
+### References
+
+Use a consistent academic citation format.
+
+IEEE-style numbered references are a reasonable starting point given the supplied document, but use a suitable consistent format throughout.
+
+Maintain references in `references.bib`.
+
+Verify all citation metadata.
+
+## 8.6 LaTeX implementation
+
+Organise the manuscript into separate files.
+
+Suggested structure:
+
+`research/paper/`
+
+- `main.tex`
+- `preamble.tex`
+- `references.bib`
+- `sections/`
+  - `abstract.tex`
+  - `introduction.tex`
+  - `background.tex`
+  - `literature_review.tex`
+  - `research_gap.tex`
+  - `hypotheses.tex`
+  - `dataset.tex`
+  - `variables.tex`
+  - `methodology.tex`
+  - `results.tex`
+  - `counterfactual.tex`
+  - `validation.tex`
+  - `robustness.tex`
+  - `discussion.tex`
+  - `limitations.tex`
+  - `conclusion.tex`
+- `figures/`
+- `tables/`
+- `appendices/`
+
+Compile using a suitable LaTeX toolchain.
+
+Use automated compilation in GitHub Actions.
+
+Check:
+
+- Missing citations.
+- Undefined references.
+- Overfull boxes.
+- Underfull boxes.
+- Figure placement.
+- Table placement.
+- Page breaks.
+- Bibliography formatting.
+
+Render the final PDF and inspect its pages visually.
+
+Do not assume successful compilation means the paper is visually correct.
+
+## 8.7 Academic authenticity
+
+Do not fabricate research results to make the paper appear complete.
+
+Do not insert made-up values into regression tables.
+
+Do not invent citations.
+
+Do not create fake research-paper metadata.
+
+If the research is still incomplete, label the manuscript as a working draft.
+
+The paper must remain consistent with the actual implemented model and dataset.
+
+---
+
+# 9. GITHUB REPOSITORY — PRIVATE FROM THE BEGINNING
+
+Create a new GitHub repository.
+
+**Repository name:** `ipo-exit-pressure`
+
+Keep the repository PRIVATE.
+
+Do not publish the source code publicly.
+
+Use the GitHub account already authenticated in the development environment.
+
+Do not ask for credentials if the environment already has authorised GitHub access.
+
+If access is unavailable, explain what needs to be connected. Never invent a repository URL or claim a push succeeded without verification.
+
+## 9.1 Repository setup
+
+Initialise:
+
+- Main branch.
+- Development branch, if useful.
+- README.
+- `.gitignore`.
+- Project documentation.
+- GitHub Actions.
+- Issue templates, where useful.
+- Pull-request template, where useful.
+
+## 9.2 Suggested repository structure
+
+`ipo-exit-pressure/`
+
+- `frontend/`
+- `backend/`
+- `research/`
+  - `literature/`
+  - `methodology/`
+  - `data/`
+  - `models/`
+  - `validation/`
+  - `paper/`
+- `data/`
+  - `raw/`
+  - `processed/`
+  - `manifests/`
+  - `schemas/`
+- `scripts/`
+- `tests/`
+- `docs/`
+- `assets/`
+  - `logos/`
+- `deploy/`
+- `.github/`
+  - `workflows/`
+- `README.md`
+- `CONTRIBUTING.md`
+- `.gitignore`
+
+Modify the structure if a better architecture is justified.
+
+## 9.3 Incremental GitHub updates
+
+This is a strict requirement.
+
+Push meaningful updates frequently throughout development.
+
+Do not wait until the entire project is finished.
+
+I want to see the project develop through GitHub.
+
+Push after meaningful milestones, such as:
+
+1. Repository creation.
+2. Initial research specification.
+3. Literature database.
+4. Verified bibliography.
+5. Research-gap analysis.
+6. Data-source inventory.
+7. IPO-universe construction.
+8. First company dataset.
+9. Data-ingestion pipeline.
+10. Data-quality validation.
+11. Complete featured dataset.
+12. Return calculations.
+13. Benchmark calculations.
+14. Liquidity metrics.
+15. Selling-pressure proxies.
+16. Statistical baseline.
+17. Counterfactual framework.
+18. Model validation.
+19. Initial backend.
+20. Initial frontend.
+21. Design system.
+22. Overview page.
+23. IPO universe page.
+24. Company pages.
+25. Simulation Lab.
+26. Methodology page.
+27. Research paper draft.
+28. Final empirical results.
+29. Final LaTeX compilation.
+30. Deployment.
+31. Final QA.
+
+These are examples of meaningful milestones, not a requirement to make empty or artificial commits.
+
+## 9.4 Commit quality
+
+Use descriptive commit messages.
+
+Examples:
+
+- `research: add verified IPO literature database`
+- `data: implement NSE historical data ingestion`
+- `data: add OHLC and corporate action validation`
+- `analysis: implement benchmark-adjusted returns`
+- `model: add calibrated pressure proxy framework`
+- `model: implement bootstrap uncertainty estimation`
+- `ui: add IPO research universe`
+- `ui: implement simulation lab`
+- `paper: add literature review and methodology`
+- `deploy: configure production deployment`
+
+Do not push:
+
+- Broken code.
+- Temporary debugging files.
+- Secrets.
+- Unnecessary raw datasets with redistribution restrictions.
+- Unverified research results.
+- Generated junk files.
+
+Use appropriate Git LFS or external storage if large permitted artifacts require it.
+
+## 9.5 GitHub Actions
+
+Implement CI for:
+
+- Python linting.
+- Python unit tests.
+- Python type checking.
+- Frontend linting.
+- TypeScript checks.
+- Frontend production build.
+- Backend tests.
+- API integration tests.
+- Data schema validation.
+- Model calculation tests.
+- LaTeX compilation.
+
+All mandatory checks must pass before the final release.
+
+Never claim that CI passed without checking its actual run status.
+
+---
+
+# 10. TESTING AND QUALITY ASSURANCE
+
+Testing must cover both software correctness and financial correctness.
+
+## 10.1 Mathematical unit tests
+
+Test every formula independently.
+
+Include known numerical examples.
+
+Test:
+
+- Percentage returns.
+- Compounded returns.
+- CAR.
+- BHAR.
+- Relative wealth.
+- Volatility.
+- Drawdown.
+- Benchmark adjustment.
+- Liquidity measures.
+- Pressure proxies.
+- Model estimation.
+- Scenario calculations.
+- Bootstrap outputs.
+
+## 10.2 Data tests
+
+Test:
+
+- Duplicate rows.
+- Missing values.
+- Incorrect dates.
+- Incorrect OHLC relationships.
+- Invalid prices.
+- Missing trading sessions.
+- Corporate actions.
+- Symbol changes.
+- Incorrect company mapping.
+- Incorrect benchmark joins.
+- Incorrect units.
+
+## 10.3 Model tests
+
+Test:
+
+- Reproducibility.
+- Deterministic configuration.
+- Parameter sensitivity.
+- Extreme inputs.
+- Missing inputs.
+- Out-of-sample performance.
+- Walk-forward evaluation.
+- Confidence/prediction interval calculations.
+- Model stability.
+
+## 10.4 API tests
+
+Test:
+
+- Valid requests.
+- Invalid inputs.
+- Missing companies.
+- Missing observations.
+- Large date ranges.
+- Failed simulations.
+- Database errors.
+- Unavailable data sources.
+
+## 10.5 UI tests
+
+Test:
+
+- All navigation.
+- Search.
+- Filters.
+- Tables.
+- Charts.
+- Simulation controls.
+- Error states.
+- Responsive behaviour.
+- Broken images.
+- Loading states.
+
+## 10.6 End-to-end tests
+
+Use Playwright for important user workflows.
+
+Example:
+
+1. Open overview.
+2. Navigate to IPO universe.
+3. Select a real company.
+4. Inspect historical performance.
+5. Open Simulation Lab.
+6. Change scenario assumptions.
+7. Run the simulation.
+8. Inspect the result.
+9. Open methodology.
+10. Verify sources.
+
+Ensure that the numerical output is consistent with the backend calculation.
+
+---
+
+# 11. DEPLOYMENT — MUST DELIVER A PUBLIC URL
+
+Deployment is a mandatory final deliverable.
+
+Do not stop after creating a local website.
+
+Deploy the finished application so it can be accessed through a normal browser.
+
+## 11.1 Free deployment preference
+
+Prefer free services wherever feasible.
+
+Investigate current free-tier availability and limitations before choosing infrastructure.
+
+Potential options:
+
+### Frontend
+- Vercel.
+- Cloudflare Pages.
+- Netlify.
+
+### Backend
+- Render.
+- Railway, if a suitable free option is currently available.
+- Fly.io, if an appropriate free allocation exists.
+- Cloudflare Workers, where architecture permits.
+
+### Database
+- Neon.
+- Supabase.
+- Other appropriate managed PostgreSQL services.
+
+These are candidates, not guaranteed free services.
+
+Check current pricing, quotas, sleeping behaviour, bandwidth and deployment constraints.
+
+Do not select a paid service without first evaluating free alternatives.
+
+If a free service requires sleep or has limitations, disclose them.
+
+Do not incur costs or subscribe to paid plans without authorisation.
+
+## 11.2 Production architecture
+
+Deploy:
+
+- Frontend.
+- Backend.
+- Database, if required.
+- Any required static research assets.
+
+Configure:
+
+- Environment variables.
+- Production API URLs.
+- Database connections.
+- CORS.
+- HTTPS.
+- Error handling.
+- Logging.
+- Health checks.
+
+Do not expose private credentials.
+
+## 11.3 Production data
+
+The deployed website must use the same validated real dataset as the local application.
+
+Do not deploy a separate fake demonstration dataset.
+
+If the backend or database has limitations, use a documented and reliable architecture that still preserves the real data.
+
+## 11.4 Deployment testing
+
+After deployment:
+
+1. Open the public URL.
+2. Inspect all major pages.
+3. Test company navigation.
+4. Test charts.
+5. Run a simulation.
+6. Test data-source links.
+7. Inspect mobile layout.
+8. Check console errors.
+9. Check API failures.
+10. Verify production data.
+
+Run Playwright against the deployed URL.
+
+Do not consider deployment complete merely because the hosting provider says the build succeeded.
+
+## 11.5 Final delivery
+
+At completion, provide:
+
+- Public deployed website URL.
+- Private GitHub repository URL.
+- Final research paper PDF.
+- LaTeX source location.
+- Research methodology documentation.
+- Dataset/source documentation.
+- Model validation report.
+- Test and CI status.
+- Deployment architecture.
+- Known limitations.
+
+Verify every URL before reporting it.
+
+If a deployment requires manual authentication or a user action, clearly identify that action.
+
+Do not claim successful deployment if the URL is not publicly accessible.
+
+---
+
+# 12. PERFORMANCE, SECURITY AND MAINTAINABILITY
+
+## 12.1 Performance
+
+- Avoid unnecessary API calls.
+- Cache expensive calculations.
+- Use background tasks for long simulations.
+- Paginate large tables.
+- Optimise historical time-series rendering.
+- Avoid downloading unnecessary raw data in the browser.
+- Keep company pages responsive.
+- Use efficient database queries.
+
+## 12.2 Security
+
+- Keep the GitHub repository private.
+- Use environment variables.
+- Never commit secrets.
+- Validate inputs.
+- Apply API rate limits.
+- Protect internal data-source credentials.
+- Use secure database access.
+- Follow applicable data licensing restrictions.
+
+## 12.3 Maintainability
+
+- Use modular code.
+- Add meaningful documentation.
+- Use type hints.
+- Add docstrings to complex research calculations.
+- Keep configuration separate.
+- Use migrations.
+- Version datasets and models.
+- Avoid unnecessary abstractions.
+- Avoid duplicated calculations.
+
+## 12.4 Reproducibility
+
+A researcher should be able to reproduce a result using:
+
+- The dataset version.
+- The model version.
+- The calculation configuration.
+- The source manifest.
+- The execution instructions.
+
+Provide a reproducibility guide.
+
+---
+
+# 13. DEVELOPMENT PHASES AND EXECUTION GATES
+
+Follow the sequence below.
+
+Do not skip phases.
+
+## PHASE 0 — Research and feasibility
+
+Tasks:
+
+- Read original academic papers.
+- Study SEBI publications.
+- Verify citations.
+- Build literature database.
+- Identify research gaps.
+- Define hypotheses.
+- Investigate data availability.
+- Establish research limitations.
+- Review the attached PDF.
+
+Deliverables:
+
+- Literature review.
+- Verified bibliography.
+- Research-gap matrix.
+- Data-source inventory.
+- Feasibility report.
+- Initial methodology.
+
+**Exit condition:** The research question, data availability and intended methodology are sufficiently understood to justify implementation.
+
+## PHASE 1 — Repository and data foundation
+
+Tasks:
+
+- Create private GitHub repository.
+- Establish project structure.
+- Build IPO universe.
+- Identify 15–20 featured companies.
+- Collect historical market data.
+- Collect IPO details.
+- Collect benchmarks.
+- Collect available financial information.
+- Implement data provenance.
+- Implement validation.
+
+Deliverables:
+
+- Working data-ingestion pipeline.
+- Actual featured-company dataset.
+- Source manifests.
+- Company coverage report.
+- Data-quality report.
+
+**Exit condition:** The featured dataset has been inspected and validated. Missing data and limitations are documented.
+
+## PHASE 2 — Research engine
+
+Tasks:
+
+- Implement historical performance calculations.
+- Implement benchmark-adjusted returns.
+- Implement liquidity measures.
+- Investigate pressure proxies.
+- Estimate statistical relationships.
+- Implement baseline models.
+- Run diagnostic tests.
+
+Deliverables:
+
+- Reproducible research engine.
+- Formula tests.
+- Descriptive statistics.
+- Initial empirical analysis.
+- Model diagnostics.
+
+**Exit condition:** Calculations are independently tested and the model assumptions are documented.
+
+## PHASE 3 — Counterfactual model
+
+Tasks:
+
+- Finalise a justified price-impact framework.
+- Estimate parameters.
+- Implement alternative pressure scenarios.
+- Implement uncertainty estimation.
+- Compare alternative specifications.
+- Perform walk-forward validation where applicable.
+- Perform robustness checks.
+
+Deliverables:
+
+- Working simulation engine.
+- Model comparison.
+- Validation report.
+- Sensitivity analysis.
+- Known limitations.
+
+**Exit condition:** The model produces reproducible, economically interpretable results and does not claim unsupported causal accuracy.
+
+## PHASE 4 — Website implementation
+
+Tasks:
+
+- Establish design system.
+- Build navigation.
+- Build overview.
+- Build IPO universe.
+- Build individual company pages.
+- Build Simulation Lab.
+- Build methodology.
+- Build sources page.
+- Build research-paper page.
+- Connect the validated backend.
+
+Deliverables:
+
+- Complete working frontend.
+- Functional API integration.
+- Real company logos.
+- Interactive charts.
+- Functional simulation controls.
+
+**Exit condition:** The complete local application works with real data.
+
+## PHASE 5 — Playwright visual and functional audit
+
+Tasks:
+
+- Run browser tests.
+- Capture screenshots.
+- Review desktop layout.
+- Review mobile layout.
+- Fix design inconsistencies.
+- Fix functional defects.
+- Repeat visual review.
+- Test major research workflows.
+
+Deliverables:
+
+- Screenshot set.
+- Visual QA log.
+- Functional test report.
+- Fixed UI issues.
+
+**Exit condition:** No major visual or functional defects remain.
+
+## PHASE 6 — Research paper
+
+Tasks:
+
+- Write full literature review.
+- Finalise methodology.
+- Generate tables from actual analysis.
+- Generate figures from actual data.
+- Write empirical findings.
+- Write limitations.
+- Compile LaTeX.
+- Inspect rendered PDF.
+- Verify bibliography.
+
+Deliverables:
+
+- Complete manuscript.
+- Verified bibliography.
+- Figures and tables.
+- Compiled PDF.
+- LaTeX source.
+
+**Exit condition:** The paper accurately reflects the implemented research and validated results.
+
+## PHASE 7 — Production deployment
+
+Tasks:
+
+- Evaluate free hosting.
+- Configure frontend.
+- Configure backend.
+- Configure database.
+- Deploy.
+- Verify production data.
+- Run Playwright against production.
+- Fix deployment issues.
+
+Deliverables:
+
+- Working public URL.
+- Production configuration.
+- Deployment documentation.
+
+**Exit condition:** The public website is accessible and functional.
+
+## PHASE 8 — Final audit and release
+
+Tasks:
+
+- Full regression tests.
+- Mathematical audit.
+- Data audit.
+- Model audit.
+- Academic citation audit.
+- Paper visual audit.
+- UI visual audit.
+- Security review.
+- GitHub CI review.
+
+Deliverables:
+
+- Final release.
+- Updated README.
+- Validation report.
+- Research documentation.
+- Deployment URL.
+- Private repository URL.
+
+---
+
+# 14. DEFINITION OF DONE
+
+Do not mark this project complete until all of the following are satisfied.
+
+## Research
+
+- [ ] Original academic papers have been studied.
+- [ ] SEBI research has been examined.
+- [ ] Bibliographic details have been verified.
+- [ ] Research gap is supported by literature.
+- [ ] Hypotheses are clearly defined.
+- [ ] Methodology is justified.
+- [ ] Limitations are documented.
+
+## Dataset
+
+- [ ] Featured companies are actual Indian mainboard IPOs.
+- [ ] Historical prices are real.
+- [ ] Benchmark data is real.
+- [ ] IPO metadata is sourced.
+- [ ] Relevant investor-category data is sourced where available.
+- [ ] No fake historical observations exist.
+- [ ] Missing data is disclosed.
+- [ ] Corporate actions are handled correctly.
+- [ ] Data provenance is available.
+- [ ] Dataset quality is validated.
+
+## Model
+
+- [ ] Financial calculations are unit-tested.
+- [ ] Selling-pressure proxies are justified.
+- [ ] The counterfactual methodology is documented.
+- [ ] The model is reproducible.
+- [ ] Uncertainty is quantified.
+- [ ] Alternative models are compared.
+- [ ] Out-of-sample validation is performed where appropriate.
+- [ ] No unsupported causal claims are made.
+
+## Website
+
+- [ ] Light theme is consistent.
+- [ ] Design is professionally polished.
+- [ ] Actual company logos are used.
+- [ ] Overview is functional.
+- [ ] IPO universe is functional.
+- [ ] Company pages are functional.
+- [ ] Charts use real data.
+- [ ] Simulation Lab works.
+- [ ] Methodology is documented.
+- [ ] Sources are accessible.
+- [ ] Mobile layout works.
+- [ ] Playwright audit passes.
+
+## Paper
+
+- [ ] LaTeX source is organised.
+- [ ] Literature review is critical and properly referenced.
+- [ ] Equations are correct.
+- [ ] Data tables come from real analysis.
+- [ ] Figures come from real data.
+- [ ] Empirical results are genuine.
+- [ ] Bibliography is verified.
+- [ ] PDF compiles.
+- [ ] Rendered pages have been visually inspected.
+- [ ] Styling follows the supplied reference PDF.
+
+## GitHub
+
+- [ ] Repository is private.
+- [ ] Incremental commits have been pushed.
+- [ ] Meaningful milestones are visible.
+- [ ] Secrets are not committed.
+- [ ] GitHub Actions pass.
+- [ ] README is complete.
+- [ ] Reproducibility instructions exist.
+
+## Deployment
+
+- [ ] Website is deployed.
+- [ ] Public URL is verified.
+- [ ] Production API works.
+- [ ] Real dataset is connected.
+- [ ] Simulation works in production.
+- [ ] Production Playwright tests pass.
+- [ ] No major runtime errors remain.
+
+---
+
+# 15. FINAL EXECUTION INSTRUCTIONS
+
+I want the completed research project, not just an initial prototype.
+
+You have flexibility in selecting libraries, frameworks, tools, dependencies and infrastructure.
+
+Install whatever is genuinely useful.
+
+Take the time necessary to understand the research before writing the software.
+
+Read real papers before choosing the methodology.
+
+Inspect real datasets before deciding which calculations are possible.
+
+Validate mathematical formulations before presenting them.
+
+Do not generate the paper from generic AI prose.
+
+Do not generate the website from a generic dashboard template.
+
+Use actual financial data, actual company logos, meaningful charts and properly sourced research.
+
+Make the interface visually distinctive, restrained, intuitive and professionally polished.
+
+Use Playwright to inspect the real rendered website, identify defects and improve it iteratively.
+
+Keep the GitHub repository private and push meaningful updates after every small but complete development milestone.
+
+Do not wait until the end to push everything.
+
+Do not stop after local development.
+
+Deploy the completed application and provide the actual working public URL.
+
+If an important research or engineering obstacle arises, investigate it and make a reasoned decision. Do not hide it or work around it using fake data.
+
+If a methodology is not defensible, redesign it.
+
+If a dataset is incomplete, disclose it.
+
+If a model performs poorly, report that honestly rather than manipulating the results.
+
+If a free hosting provider is insufficient, investigate another free alternative before considering paid services.
+
+The final product must be academically credible, technically reliable, visually excellent and reproducible.
+
+**The standard is a serious independent financial research project that can withstand technical review, academic scrutiny and a live product demonstration.**
+
+Begin with Phase 0.
+
+Do not start coding the website until the literature review, research-gap analysis and data-feasibility investigation have been completed and documented.
+
+Proceed through every phase until the website is deployed and the final paper and documentation are delivered.
+
+## Autonomous Execution — Mandatory
+
+Operate autonomously across all project phases, from Phase 0 through final deployment.
+
+- After completing each phase, review its deliverables, validate the results, and automatically begin the next phase.
+- Do not wait for my approval between phases.
+- Resolve routine technical and implementation decisions independently using the best justified approach.
+- If a critical issue blocks progress, investigate alternatives and choose a defensible solution. Do not fabricate research, data, results, or test outcomes.
+- Maintain a progress log and update the project roadmap after every phase.
+- Commit and push meaningful milestones to the private GitHub repository.
+- Run tests and quality checks continuously, not just at the end.
+- Never claim a task is complete without verifying it.
+- If a task requires my credentials, payment approval, account authorisation, or another action only I can perform, document the blocker and continue with independent tasks.
+- Continue until the complete research paper, functional website, validated datasets, testing, and deployment are finished, or a genuine blocker prevents further progress.
+
+**Do not stop after producing a plan, research report, prototype, or initial website. Continue executing the remaining phases automatically.**

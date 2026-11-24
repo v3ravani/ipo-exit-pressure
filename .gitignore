@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Data & Large Raw Artifacts (keep manifests/schemas; exclude bulk raw downloads & DB binaries)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.dat
+data/raw/*.pdf
+*.db
+*.sqlite
+*.sqlite3
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Playwright artifacts
+test-results/
+playwright-report/
+playwright/.cache/
