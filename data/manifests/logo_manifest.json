@@ -1,0 +1,182 @@
+[
+  {
+    "symbol": "TATATECH",
+    "isin": "INE142M01025",
+    "company": "Tata Technologies Ltd",
+    "logo_file": "assets/logos/tatatech.jpg",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/TATA_tech.jpg",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "PREMIERENE",
+    "isin": "INE0BS701011",
+    "company": "Premier Energies Ltd",
+    "logo_file": "assets/logos/premierene.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/PremierEnergiesLtd_39693029_76751.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "BAJAJHFL",
+    "isin": "INE377Y01014",
+    "company": "Bajaj Housing Finance Ltd",
+    "logo_file": "assets/logos/bajajhfl.jpg",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/BajajHousingFinance.jpeg",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "DOMS",
+    "isin": "INE321T01012",
+    "company": "DOMS Industries Ltd",
+    "logo_file": null,
+    "original_source": "",
+    "attribution": "Unobtrusive monogram fallback (official vector/raster not directly downloadable)",
+    "verification_status": "fallback"
+  },
+  {
+    "symbol": "MOBIKWIK",
+    "isin": "INE0HLU01028",
+    "company": "One MobiKwik Systems Ltd",
+    "logo_file": "assets/logos/mobikwik.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/logos-56.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "IREDA",
+    "isin": "INE202E01016",
+    "company": "Indian Renewable Energy Dev. Agency Ltd",
+    "logo_file": "assets/logos/ireda.jpg",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/IREDA.jpg",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "INDGN",
+    "isin": "INE065X01017",
+    "company": "Indegene Ltd",
+    "logo_file": null,
+    "original_source": "",
+    "attribution": "Unobtrusive monogram fallback (official vector/raster not directly downloadable)",
+    "verification_status": "fallback"
+  },
+  {
+    "symbol": "ABDL",
+    "isin": "INE552Z01027",
+    "company": "Allied Blenders and Distillers Ltd",
+    "logo_file": "assets/logos/abdl.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/AlliedBlendersDistillersLtd_14707910_68245.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "GARUDA",
+    "isin": "INE0JVO01026",
+    "company": "Garuda Construction & Engineering Ltd",
+    "logo_file": "assets/logos/garuda.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/GarudaConstructionandEngineeringLtd_41144652_92781.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "SWIGGY",
+    "isin": "INE00H001014",
+    "company": "Swiggy Ltd",
+    "logo_file": "assets/logos/swiggy.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/Swiggy_logo.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "NIVABUPA",
+    "isin": "INE995S01015",
+    "company": "Niva Bupa Health Insurance Co. Ltd",
+    "logo_file": "assets/logos/nivabupa.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/NivaBupaHealthInsuranceCompanyLtd_75452298_38927.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "NTPCGREEN",
+    "isin": "INE0ONG01011",
+    "company": "NTPC Green Energy Ltd",
+    "logo_file": "assets/logos/ntpcgreen.jpg",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/ntpc.jpeg",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "BLACKBUCK",
+    "isin": "INE0UIZ01018",
+    "company": "Zinka Logistics Solutions Ltd (BlackBuck)",
+    "logo_file": "assets/logos/blackbuck.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/ZinkaLogisticsSolutionsLtd_88211220_75273.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "OLAELEC",
+    "isin": "INE0LXG01040",
+    "company": "Ola Electric Mobility Ltd",
+    "logo_file": "assets/logos/olaelec.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/ola.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "HYUNDAI",
+    "isin": "INE0V6F01027",
+    "company": "Hyundai Motor India Ltd",
+    "logo_file": "assets/logos/hyundai.jpg",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/Hyundai.jpg",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "AFCONS",
+    "isin": "INE101I01011",
+    "company": "Afcons Infrastructure Ltd",
+    "logo_file": "assets/logos/afcons.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/AfconsInfrastructureLtd_65136008_6437.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "AJAXENGG",
+    "isin": "INE274Y01021",
+    "company": "Ajax Engineering Ltd",
+    "logo_file": "assets/logos/ajaxengg.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/AjaxEngineeringLtd_50914663_82794.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "LAXMIINDIA",
+    "isin": "INE06WU01026",
+    "company": "Laxmi India Finance Ltd",
+    "logo_file": "assets/logos/laxmiindia.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/LaxmiIndiaFinanceLtd_38108484_49157.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "ACMESOLAR",
+    "isin": "INE622W01025",
+    "company": "ACME Solar Holdings Ltd",
+    "logo_file": "assets/logos/acmesolar.png",
+    "original_source": "https://assets-netstorage.groww.in/stocks-ipo/logos/ACMESolarHoldingsLtd_41904745_71636.png",
+    "attribution": "Verified exchange/issuer profile logo",
+    "verification_status": "verified"
+  },
+  {
+    "symbol": "RKSWAMY",
+    "isin": "INE0NQ801033",
+    "company": "R K Swamy Ltd",
+    "logo_file": null,
+    "original_source": "",
+    "attribution": "Unobtrusive monogram fallback (official vector/raster not directly downloadable)",
+    "verification_status": "fallback"
+  }
+]

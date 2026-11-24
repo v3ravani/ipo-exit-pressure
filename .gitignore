@@ -17,10 +17,7 @@ dist/
 build/
 
 # Data & Large Raw Artifacts (keep manifests/schemas; exclude bulk raw downloads & DB binaries)
-data/raw/*.csv
-data/raw/*.zip
-data/raw/*.dat
-data/raw/*.pdf
+data/raw/
 *.db
 *.sqlite
 *.sqlite3
