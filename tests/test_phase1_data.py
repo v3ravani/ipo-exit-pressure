@@ -6,7 +6,6 @@ import datetime as dt
 
 import pandas as pd
 import pytest
-
 from ipo_research.ingestion.corporate_actions import (
     CorporateActionEvent,
     compute_split_adjustment_factors,

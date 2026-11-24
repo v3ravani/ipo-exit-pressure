@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+
 from sqlalchemy import (
     Boolean,
     Date,
@@ -63,8 +64,8 @@ class Company(Base):
     is_featured: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
     inclusion_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    ipo: Mapped["IPO"] = relationship(back_populates="company", uselist=False)
-    symbol_history: Mapped[list["SymbolHistory"]] = relationship(back_populates="company")
+    ipo: Mapped[IPO] = relationship(back_populates="company", uselist=False)
+    symbol_history: Mapped[list[SymbolHistory]] = relationship(back_populates="company")
 
 
 class SymbolHistory(Base):
@@ -80,7 +81,7 @@ class SymbolHistory(Base):
     effective_to: Mapped[date | None] = mapped_column(Date, nullable=True)
     notes: Mapped[str | None] = mapped_column(String(256), nullable=True)
 
-    company: Mapped["Company"] = relationship(back_populates="symbol_history")
+    company: Mapped[Company] = relationship(back_populates="symbol_history")
 
 
 class IPO(Base):
@@ -115,9 +116,9 @@ class IPO(Base):
     lead_manager: Mapped[str | None] = mapped_column(String(256), nullable=True)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    company: Mapped["Company"] = relationship(back_populates="ipo")
-    allocation: Mapped["IPOAllocation"] = relationship(back_populates="ipo", uselist=False)
-    subscription: Mapped["IPOSubscription"] = relationship(back_populates="ipo", uselist=False)
+    company: Mapped[Company] = relationship(back_populates="ipo")
+    allocation: Mapped[IPOAllocation] = relationship(back_populates="ipo", uselist=False)
+    subscription: Mapped[IPOSubscription] = relationship(back_populates="ipo", uselist=False)
 
 
 class IPOAllocation(Base):
@@ -140,7 +141,7 @@ class IPOAllocation(Base):
     retail_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     source_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    ipo: Mapped["IPO"] = relationship(back_populates="allocation")
+    ipo: Mapped[IPO] = relationship(back_populates="allocation")
 
 
 class IPOSubscription(Base):
@@ -160,7 +161,7 @@ class IPOSubscription(Base):
     total_applications: Mapped[int | None] = mapped_column(Integer, nullable=True)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    ipo: Mapped["IPO"] = relationship(back_populates="subscription")
+    ipo: Mapped[IPO] = relationship(back_populates="subscription")
 
 
 class DailyPrice(Base):

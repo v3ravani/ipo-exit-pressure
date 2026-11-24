@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 import datetime as dt
-import json
 import re
 import time
 import urllib.error
-from pathlib import Path
 
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -113,7 +111,7 @@ def fetch_screener_recent_ipos(db: Session, start_page: int = 12, end_page: int 
         source_name="Screener.in Recent Mainboard IPO Directory",
         provider="Screener.in",
         source_url="https://www.screener.in/ipo/recent/",
-        retrieval_timestamp=dt.datetime.now(dt.timezone.utc),
+        retrieval_timestamp=dt.datetime.now(dt.UTC),
         data_period="2023-12 to 2025-10",
         original_filename="ipo_recent_p*.html",
     )

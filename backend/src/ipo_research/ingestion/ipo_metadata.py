@@ -74,7 +74,7 @@ def parse_groww_ipo(db: Session, slug: str) -> dict | None:
             return None
         raise
     html = raw.decode("utf-8", errors="replace")
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.DOTALL)
     if not m:
         return None
     data = json.loads(m.group(1))
@@ -130,28 +130,28 @@ def parse_chittorgarh_ipo_page(db: Session, url: str, key: str) -> dict:
                     out["price_band_low"] = float(nums[0].replace(",", ""))
                     out["price_band_high"] = float(nums[1].replace(",", ""))
             elif "total issue size" in k_lbl or k_lbl == "issue size":
-                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.I)
-                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.I)
+                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.IGNORECASE)
+                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.IGNORECASE)
                 if m_sh:
                     out["total_issue_shares"] = int(m_sh.group(1).replace(",", ""))
                 if m_cr:
                     out["issue_size_cr"] = float(m_cr.group(1).replace(",", ""))
             elif "fresh issue" in k_lbl:
-                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.I)
-                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.I)
+                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.IGNORECASE)
+                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.IGNORECASE)
                 if m_cr:
                     out["fresh_issue_cr"] = float(m_cr.group(1).replace(",", ""))
                 if m_sh:
                     out["fresh_issue_shares"] = int(m_sh.group(1).replace(",", ""))
             elif "offer for sale" in k_lbl:
-                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.I)
-                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.I)
+                m_cr = re.search(r"₹\s*([\d,]+(?:\.\d+)?)\s*Cr", v_val, re.IGNORECASE)
+                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.IGNORECASE)
                 if m_cr:
                     out["ofs_issue_cr"] = float(m_cr.group(1).replace(",", ""))
                 if m_sh:
                     out["ofs_issue_shares"] = int(m_sh.group(1).replace(",", ""))
             elif "share holding post issue" in k_lbl or "post issue" in k_lbl and "shares" in v_val.lower():
-                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.I)
+                m_sh = re.search(r"([\d,]+)\s*shares", v_val, re.IGNORECASE)
                 if m_sh:
                     out["post_issue_shares"] = int(m_sh.group(1).replace(",", ""))
             elif "lot size" in k_lbl:
@@ -174,7 +174,7 @@ def parse_chittorgarh_ipo_page(db: Session, url: str, key: str) -> dict:
         (r"Retail\s+Shares\s+Offered[^\d]{0,30}([\d.]+)%", "retail_quota_pct"),
         (r"Anchor\s+Investors?\s+Shares\s+Offered[^\d]{0,30}([\d.]+)%", "anchor_quota_pct"),
     ]:
-        m = re.search(pat, txt, re.I)
+        m = re.search(pat, txt, re.IGNORECASE)
         if m:
             out[key_out] = float(m.group(1))
     return out

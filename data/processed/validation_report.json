@@ -1,0 +1,39 @@
+{
+  "layer_a_return_prediction": {
+    "cv_scheme": "Leave-One-IPO-Out Cross-Validation (zero future-IPO leakage)",
+    "n_test_obs": 10996,
+    "baseline_mae_bps": 169.16,
+    "baseline_rmse_bps": 247.58,
+    "baseline_dir_acc_pct": 64.17,
+    "structural_mae_bps": 169.34,
+    "structural_rmse_bps": 247.93,
+    "structural_dir_acc_pct": 64.23
+  },
+  "layer_b_parameter_stability": {
+    "full_sample": {
+      "lambda_0": -0.13911119916597559,
+      "lambda_illiq": 0.5706487877845559,
+      "theta_reversal": 0.058590926259697244,
+      "n_obs": 10976
+    },
+    "early_cohort": {
+      "lambda_0": -0.20155554215573168,
+      "lambda_illiq": 0.5956896566707621,
+      "theta_reversal": -0.05016455066014506,
+      "n_obs": 6246
+    },
+    "late_cohort": {
+      "lambda_0": 0.05958907027290564,
+      "lambda_illiq": 0.6008001387368783,
+      "theta_reversal": 0.3749191743029832,
+      "n_obs": 4730
+    }
+  },
+  "layer_c_counterfactual_robustness": {
+    "representative_isin": "INE00H001014",
+    "reduced_50pct_terminal_diff_pct": -2.08,
+    "increased_50pct_terminal_diff_pct": 2.12,
+    "placebo_seasoned_window_diff_pct": 0.0,
+    "causal_disclaimer": "True no-selling-pressure historical prices are unobservable. Counterfactual outputs represent conditional structural scenario projections subject to proxy calibration error and parameter uncertainty."
+  }
+}

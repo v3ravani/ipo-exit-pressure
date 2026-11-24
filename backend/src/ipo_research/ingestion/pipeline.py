@@ -3,22 +3,20 @@
 from __future__ import annotations
 
 import datetime as dt
-import re
 import time
 
 import numpy as np
 import pandas as pd
-from sqlalchemy.orm import Session
 
-from ipo_research.config import DATASET_VERSION, MANIFESTS_DIR
+from ipo_research.config import DATASET_VERSION
 from ipo_research.db import SessionLocal, init_db
 from ipo_research.db.models import (
+    IPO,
     Company,
     CorporateAction,
     DailyDelivery,
     DailyPrice,
     FinancialStatement,
-    IPO,
     IPOAllocation,
     IPOSubscription,
     MarketIndex,
@@ -92,8 +90,7 @@ def run_phase1_pipeline(end_date: dt.date | None = None) -> dict:
                 raise RuntimeError(f"Featured symbol {spec.symbol} not found in NSE EQUITY_L.csv")
             actual_isin = str(eq_row["ISIN NUMBER"]).strip()
             actual_ldt = eq_row["LISTING_DATE"]
-            if actual_ldt < earliest_listing:
-                earliest_listing = actual_ldt
+            earliest_listing = min(earliest_listing, actual_ldt)
             all_symbols.add(spec.symbol)
             all_symbols.update(spec.prior_symbols)
             sector_index_names.add(spec.sector_index_name)
@@ -148,13 +145,32 @@ def run_phase1_pipeline(end_date: dt.date | None = None) -> dict:
 
             # IPO row (Issue Price will be cross-verified against NSE Day-0 PREV_CLOSE below)
             g_size_cr = (gd.get("issueSize") or 0) / 1e7
+            ch_size_cr = float(ch.get("issue_size_cr") or 0.0)
+            g_price = gd.get("maxPrice") or gd.get("issuePrice")
+            ch_price = float(ch.get("issue_price") or 0.0)
+            ch_mismatch = (
+                (g_size_cr > 0 and ch_size_cr > 0 and abs(ch_size_cr - g_size_cr) / g_size_cr > 0.25)
+                or (
+                    (g_size_cr == 0 or ch_size_cr == 0)
+                    and bool(g_price)
+                    and ch_price > 0
+                    and abs(ch_price - float(g_price)) / float(g_price) > 0.25
+                )
+            )
+            if ch_mismatch:
+                print(
+                    f"[WARN] Cross-source mismatch for {spec.symbol}: "
+                    f"Chittorgarh=({ch_size_cr} Cr, INR {ch_price}) vs Groww=({g_size_cr:.2f} Cr, INR {g_price}); "
+                    f"ignoring mismatched Chittorgarh offer fields."
+                )
+                ch = {k: v for k, v in ch.items() if k not in {"issue_size_cr", "fresh_issue_cr", "ofs_issue_cr", "issue_price", "total_issue_shares", "post_issue_shares"}}
+
             issue_size_cr = float(ch.get("issue_size_cr") or g_size_cr or 0.0)
             fresh_cr = float(ch.get("fresh_issue_cr") or 0.0)
             ofs_cr = float(ch.get("ofs_issue_cr") or 0.0)
             if fresh_cr == 0.0 and ofs_cr == 0.0 and issue_size_cr > 0:
                 fresh_cr = issue_size_cr
 
-            g_price = gd.get("maxPrice") or gd.get("issuePrice")
             prelim_price = float(ch.get("issue_price") or g_price or 0.0)
 
             ipo = db.query(IPO).filter_by(isin=actual_isin).one_or_none()
@@ -211,10 +227,10 @@ def run_phase1_pipeline(end_date: dt.date | None = None) -> dict:
             alloc.nii_pct = round(nii_pct, 2)
             alloc.retail_pct = round(ret_pct, 2)
             if ipo.total_issue_shares:
-                alloc.anchor_shares = int(round(ipo.total_issue_shares * anc_pct / 100.0))
-                alloc.qib_ex_anchor_shares = int(round(ipo.total_issue_shares * qib_ex_pct / 100.0))
-                alloc.nii_shares = int(round(ipo.total_issue_shares * nii_pct / 100.0))
-                alloc.retail_shares = int(round(ipo.total_issue_shares * ret_pct / 100.0))
+                alloc.anchor_shares = round(ipo.total_issue_shares * anc_pct / 100.0)
+                alloc.qib_ex_anchor_shares = round(ipo.total_issue_shares * qib_ex_pct / 100.0)
+                alloc.nii_shares = round(ipo.total_issue_shares * nii_pct / 100.0)
+                alloc.retail_shares = round(ipo.total_issue_shares * ret_pct / 100.0)
             alloc.source_note = alloc_note
 
             # Subscription multiples
@@ -379,7 +395,7 @@ def run_phase1_pipeline(end_date: dt.date | None = None) -> dict:
             ipo.listing_close = float(day0["CLOSE_PRICE"])
             ipo.listing_gain_pct = round(((ipo.listing_open - ipo.issue_price) / ipo.issue_price) * 100.0, 4)
             if ipo.total_issue_shares is None and ipo.issue_size_cr > 0 and ipo.issue_price > 0:
-                ipo.total_issue_shares = int(round((ipo.issue_size_cr * 1e7) / ipo.issue_price))
+                ipo.total_issue_shares = round((ipo.issue_size_cr * 1e7) / ipo.issue_price)
 
             ipo_metrics_map[comp.isin] = {"listing_gain_pct": round(ipo.listing_gain_pct, 2)}
 

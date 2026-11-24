@@ -7,7 +7,7 @@ import json
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sqlalchemy.orm import Session
@@ -34,7 +34,7 @@ def fetch_and_cache(
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and not force:
         raw = dest.read_bytes()
-        ts = datetime.fromtimestamp(dest.stat().st_mtime, tz=timezone.utc)
+        ts = datetime.fromtimestamp(dest.stat().st_mtime, tz=UTC)
         return dest, raw, sha256_bytes(raw), ts
 
     headers = dict(HTTP_HEADERS)
@@ -48,7 +48,7 @@ def fetch_and_cache(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read()
             dest.write_bytes(raw)
-            ts = datetime.now(timezone.utc)
+            ts = datetime.now(UTC)
             return dest, raw, sha256_bytes(raw), ts
         except urllib.error.HTTPError as exc:
             if exc.code == 404:

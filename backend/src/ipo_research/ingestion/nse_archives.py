@@ -24,7 +24,7 @@ YAHOO_NIFTY50_URL = (
 
 def fetch_nse_equity_master(db: Session) -> pd.DataFrame:
     """Download and cache NSE EQUITY_L.csv active equity master."""
-    path, raw, digest, ts = fetch_and_cache(EQUITY_L_URL, "nse/EQUITY_L.csv")
+    _path, raw, digest, ts = fetch_and_cache(EQUITY_L_URL, "nse/EQUITY_L.csv")
     upsert_data_source(
         db,
         source_code="DS-02-EQUITY_L",
@@ -117,7 +117,7 @@ def fetch_bhavcopy_panel(
         source_name="NSE Security-wise Full Bhavcopy (sec_bhavdata_full)",
         provider="National Stock Exchange of India",
         source_url="https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_DDMMYYYY.csv",
-        retrieval_timestamp=dt.datetime.now(dt.timezone.utc),
+        retrieval_timestamp=dt.datetime.now(dt.UTC),
         data_period=f"{min(trading_dates).isoformat()} to {max(trading_dates).isoformat()}",
         original_filename="sec_bhavdata_full_*.csv",
         license_notes="Official NSE daily equity & deliverable positions archive; raw files cached locally.",
@@ -187,7 +187,7 @@ def fetch_nse_indices_panel(
         source_name="NSE Daily Index Snapshot (ind_close_all)",
         provider="NSE Indices Limited",
         source_url="https://nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv",
-        retrieval_timestamp=dt.datetime.now(dt.timezone.utc),
+        retrieval_timestamp=dt.datetime.now(dt.UTC),
         data_period=f"{min(trading_dates).isoformat()} to {max(trading_dates).isoformat()}",
         original_filename="ind_close_all_*.csv",
         license_notes="Official NSE broad and sectoral index closes.",

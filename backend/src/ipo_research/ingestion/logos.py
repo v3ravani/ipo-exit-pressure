@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import re
+import logging
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -13,6 +13,8 @@ from sqlalchemy.orm import Session
 
 from ipo_research.config import HTTP_HEADERS, LOGOS_DIR, MANIFESTS_DIR
 from ipo_research.db.models import Company
+
+_LOGGER = logging.getLogger(__name__)
 
 _EXT_MAP = {
     "image/svg+xml": ".svg",
@@ -59,8 +61,8 @@ def fetch_official_logo_for_company(
                 href = link.get("href", "")
                 if href and ("apple-touch-icon" in rels or ("icon" in rels and ".svg" in href.lower())):
                     candidates.append((urllib.parse.urljoin(company.website_url, href), "Official website icon"))
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            _LOGGER.debug("Logo scrape failed for %s: %s", company.nse_symbol, exc)
 
     if fallback_logo_url:
         candidates.append((fallback_logo_url, "Verified exchange/issuer profile logo"))
@@ -93,7 +95,8 @@ def fetch_official_logo_for_company(
                 "attribution": attribution,
                 "verification_status": "verified",
             }
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            _LOGGER.debug("Logo download failed for %s (%s): %s", company.nse_symbol, img_url, exc)
             continue
 
     company.logo_path = None
