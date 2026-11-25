@@ -37,6 +37,7 @@ interface SourcesPayload {
 export default function SourcesPage() {
   const [data, setData] = useState<SourcesPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showAllSources, setShowAllSources] = useState(false);
 
   useEffect(() => {
     fetchApi<SourcesPayload>("/api/sources")
@@ -91,7 +92,20 @@ export default function SourcesPage() {
       </section>
 
       <section className="overflow-x-auto border border-hairline bg-surface p-5">
-        <h2 className="mb-3 font-serif text-base font-semibold text-teal">Source Provenance Manifest</h2>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif text-base font-semibold text-teal">
+            Source Provenance Manifest ({data.source_manifest.length} Verified Records)
+          </h2>
+          {data.source_manifest.length > 30 && (
+            <button
+              type="button"
+              onClick={() => setShowAllSources((v) => !v)}
+              className="border border-hairline bg-paper px-2.5 py-1 text-xs text-ink hover:border-teal"
+            >
+              {showAllSources ? "Show First 30" : `Show All (${data.source_manifest.length})`}
+            </button>
+          )}
+        </div>
         <table className="w-full min-w-[780px] border-collapse text-left text-xs">
           <thead>
             <tr className="border-b border-hairline bg-band text-[11px] uppercase text-teal">
@@ -104,7 +118,7 @@ export default function SourcesPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-hairline">
-            {data.source_manifest.slice(0, 30).map((s) => (
+            {(showAllSources ? data.source_manifest : data.source_manifest.slice(0, 30)).map((s) => (
               <tr key={s.source_code}>
                 <td className="px-3 py-2 font-mono text-[11px] text-ink">{s.source_code}</td>
                 <td className="px-3 py-2 text-ink">{s.source_name}</td>

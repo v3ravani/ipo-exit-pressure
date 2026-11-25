@@ -18,8 +18,8 @@ This project separates stateless UI rendering (**Vercel** / **Next.js 15**) from
 - Root Directory: `frontend`
 - Framework Preset: `Next.js` (`frontend/vercel.json`)
 - Environment Variables:
-  - `NEXT_PUBLIC_API_BASE_URL`: Public URL of the deployed FastAPI backend (e.g., `https://ipo-exit-pressure-api.onrender.com`)
-  - Optional: `NEXT_PUBLIC_APP_NAME` (`Beyond Listing-Day Gains`)
+  - `NEXT_PUBLIC_API_URL`: Public URL of the deployed FastAPI backend (e.g., `https://ipo-exit-pressure-api.onrender.com`)
+  - Optional: `INTERNAL_API_URL`: Server-side API URL if different from browser URL
 
 ## 3. Post-Deploy Verification Checklist
 

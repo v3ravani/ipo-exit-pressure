@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from functools import lru_cache
 from typing import Annotated
 
 import numpy as np
@@ -58,20 +59,30 @@ if LOGOS_DIR.exists():
     app.mount("/assets/logos", StaticFiles(directory=str(LOGOS_DIR)), name="logos")
 
 
+@lru_cache(maxsize=4)
+def _cached_summary_df(mtime: float) -> pd.DataFrame:
+    return pd.read_csv(PROCESSED_DATA_DIR / "company_summary.csv")
+
+
 def _load_summary_df() -> pd.DataFrame:
     p = PROCESSED_DATA_DIR / "company_summary.csv"
     if not p.exists():
         raise HTTPException(status_code=503, detail="Research dataset has not been built yet.")
-    return pd.read_csv(p)
+    return _cached_summary_df(p.stat().st_mtime)
+
+
+@lru_cache(maxsize=4)
+def _cached_panel_df(mtime: float) -> pd.DataFrame:
+    df = pd.read_csv(PROCESSED_DATA_DIR / "daily_research_panel.csv")
+    df["trade_date"] = pd.to_datetime(df["trade_date"]).dt.date
+    return df
 
 
 def _load_panel_df() -> pd.DataFrame:
     p = PROCESSED_DATA_DIR / "daily_research_panel.csv"
     if not p.exists():
         raise HTTPException(status_code=503, detail="Daily research panel not found.")
-    df = pd.read_csv(p)
-    df["trade_date"] = pd.to_datetime(df["trade_date"]).dt.date
-    return df
+    return _cached_panel_df(p.stat().st_mtime)
 
 
 def _load_model(db: Session, spec_name: str = "pooled_liquidity_interacted") -> StructuralImpactModel:
@@ -628,9 +639,15 @@ def get_paper_info() -> dict:
 
 
 @app.get("/api/paper/pdf")
-def download_paper_pdf():
-    """Serve compiled LaTeX research paper PDF."""
+def download_paper_pdf(download: bool = False):
+    """Serve compiled LaTeX research paper PDF inline or as attachment."""
     pdf_path = RESEARCH_DIR / "paper" / "beyond_listing_day_gains.pdf"
     if not pdf_path.exists():
         raise HTTPException(status_code=404, detail="Compiled research paper PDF not yet generated.")
-    return FileResponse(path=str(pdf_path), media_type="application/pdf", filename="beyond_listing_day_gains.pdf")
+    disposition = "attachment" if download else "inline"
+    return FileResponse(
+        path=str(pdf_path),
+        media_type="application/pdf",
+        filename="beyond_listing_day_gains.pdf",
+        content_disposition_type=disposition,
+    )

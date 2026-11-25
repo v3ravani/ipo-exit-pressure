@@ -80,3 +80,21 @@ def test_full_api_workflows_when_dataset_ready() -> None:
     srcs = client.get("/api/sources")
     assert srcs.status_code == 200
     assert len(srcs.json()["data_quality_reports"]) == 20
+
+
+def test_paper_endpoints_serve_pdf_inline_and_download() -> None:
+    meta = client.get("/api/paper")
+    assert meta.status_code == 200
+    body = meta.json()
+    if not body.get("pdf_available"):
+        pytest.skip("Compiled PDF not present")
+
+    inline_resp = client.get("/api/paper/pdf")
+    assert inline_resp.status_code == 200
+    assert inline_resp.headers["content-type"].startswith("application/pdf")
+    assert "inline" in inline_resp.headers.get("content-disposition", "")
+    assert inline_resp.content[:4] == b"%PDF"
+
+    dl_resp = client.get("/api/paper/pdf?download=1")
+    assert dl_resp.status_code == 200
+    assert "attachment" in dl_resp.headers.get("content-disposition", "")

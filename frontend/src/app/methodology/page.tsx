@@ -65,10 +65,14 @@ export default function MethodologyPage() {
               aggregates. Our primary predetermined proxy combines SEBI (2024) return-conditioned Week-1 retail/NII exit
               rates with SEBI (2026) T+30/T+90 anchor unlock tranches relative to tradable public float.
             </p>
-            <div className="border border-hairline bg-paper p-3 font-mono text-[11px]">
-              r_&#123;i,t&#125; = alpha_i + beta_m r_&#123;m,t&#125; + beta_s (r_&#123;s,t&#125; - r_&#123;m,t&#125;) -
-              (lambda_0 + lambda_1 * ILLIQ_&#123;i,t-1&#125;) Q_&#123;i,t&#125; + theta Q_&#123;i,t-1&#125; + eps_&#123;i,t&#125;
+            <div className="border border-hairline bg-paper p-3 font-mono text-[11px] leading-relaxed text-ink">
+              rᵢ,ₜ = αᵢ + βₘ · rₘ,ₜ + βₛ · (rₛ,ₜ − rₘ,ₜ) − (λ₀ + λ₁ · ILLIQᵢ,ₜ₋₁) · Qᵢ,ₜ + θ · Qᵢ,ₜ₋₁ + εᵢ,ₜ
             </div>
+            <p className="text-[11px] text-muted">
+              Counterfactual trajectories modify active supply intensity Qᵢ,ₜ → Qᶜᶠᵢ,ₜ while holding firm fixed effects,
+              market/sector realisations, and idiosyncratic innovations εᵢ,ₜ fixed, bounded by 90% Politis–Romano (1994)
+              stationary block bootstrap confidence intervals.
+            </p>
           </div>
         </section>
 

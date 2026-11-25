@@ -285,9 +285,30 @@ function SimulationLabContent() {
             >
               <RotateCcw className="h-3 w-3" /> Reset Preset
             </button>
+            <div className="flex flex-wrap items-center gap-1.5 sm:border-l sm:border-hairline sm:pl-2">
+              {[
+                { label: "Zero Exit (0.0x)", p: 0.0, d: 5, l: 1.0 },
+                { label: "Baseline (1.0x)", p: 1.0, d: 5, l: 1.0 },
+                { label: "Stress (+50%)", p: 1.5, d: 10, l: 1.5 },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setPressureMult(preset.p);
+                    setDuration(preset.d);
+                    setLiqMult(preset.l);
+                    runSimulation(symbol, horizon, preset.p, preset.d, preset.l, modelSpec);
+                  }}
+                  className="border border-hairline bg-paper px-2 py-1 text-[11px] text-muted hover:border-teal hover:text-ink"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <input
               type="text"
               value={reproRunId}

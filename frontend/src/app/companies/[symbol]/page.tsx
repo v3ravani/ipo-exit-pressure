@@ -103,12 +103,14 @@ interface CompanyDetailPayload {
 }
 
 type ChartMode = "price" | "return" | "indexed" | "volume" | "deliv_qty" | "deliv_pct";
+type SessionWindow = "all" | "w1" | "30d" | "90d" | "180d" | "252d";
 
 export default function CompanyResearchPage({ params }: { params: Promise<{ symbol: string }> }) {
   const { symbol } = use(params);
   const [data, setData] = useState<CompanyDetailPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<ChartMode>("indexed");
+  const [sessionWindow, setSessionWindow] = useState<SessionWindow>("all");
 
   useEffect(() => {
     fetchApi<CompanyDetailPayload>(`/api/companies/${encodeURIComponent(symbol)}`)
@@ -120,6 +122,16 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
   if (!data) return <div className="h-96 animate-pulse border border-hairline bg-surface" />;
 
   const { header, overview, ipo_info, summary_metrics: sm, daily_series, counterfactual_preview, diagnostics } = data;
+
+  const maxSessionLimit: Record<SessionWindow, number> = {
+    all: Number.MAX_SAFE_INTEGER,
+    w1: 5,
+    "30d": 30,
+    "90d": 90,
+    "180d": 180,
+    "252d": 252,
+  };
+  const filteredSeries = daily_series.filter((r) => r.session_idx <= maxSessionLimit[sessionWindow]);
 
   // Merge counterfactual preview series for Section F chart
   const cfChartData = counterfactual_preview.reduced_50pct.series.map((pt, i) => ({
@@ -206,7 +218,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
           <h2 className="border-b border-hairline pb-2 font-serif text-base font-semibold text-teal">
             Section B — Issue Structure, Category Allocation &amp; Subscription
           </h2>
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+          <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
             <RowKV k="Total Issue Size" v={`₹${ipo_info.issue_size_cr.toLocaleString("en-IN")} Cr`} />
             <RowKV
               k="Fresh / OFS Split"
@@ -232,39 +244,56 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
         title={`Historical Performance & Delivery Activity — ${header.symbol}`}
         subtitle="Switch between corporate-action-adjusted prices, daily returns, indexed benchmark comparisons, and NSE deliverable positions."
         units={modeLabels[mode]}
-        period={`${daily_series[0]?.trade_date} to ${daily_series[daily_series.length - 1]?.trade_date}`}
+        period={`${filteredSeries[0]?.trade_date} to ${filteredSeries[filteredSeries.length - 1]?.trade_date}`}
         sourceNote="NSE sec_bhavdata_full & ind_close_all; splits/bonuses verified via Yahoo Finance events."
         rightSlot={
-          <div className="flex flex-wrap gap-1">
-            {(Object.keys(modeLabels) as ChartMode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMode(m)}
-                className={`border px-2 py-0.5 text-[11px] ${
-                  mode === m ? "border-teal bg-teal text-surface" : "border-hairline bg-paper text-ink"
-                }`}
-              >
-                {m === "price"
-                  ? "Price"
-                  : m === "return"
-                  ? "% Return"
-                  : m === "indexed"
-                  ? "Indexed vs Bench"
-                  : m === "volume"
-                  ? "Volume"
-                  : m === "deliv_qty"
-                  ? "Delivery Qty"
-                  : "Delivery %"}
-              </button>
-            ))}
+          <div className="flex flex-col items-start gap-1.5 sm:items-end">
+            <div className="flex flex-wrap gap-1">
+              {(Object.keys(modeLabels) as ChartMode[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMode(m)}
+                  className={`border px-2 py-0.5 text-[11px] ${
+                    mode === m ? "border-teal bg-teal text-surface" : "border-hairline bg-paper text-ink"
+                  }`}
+                >
+                  {m === "price"
+                    ? "Price"
+                    : m === "return"
+                    ? "% Return"
+                    : m === "indexed"
+                    ? "Indexed vs Bench"
+                    : m === "volume"
+                    ? "Volume"
+                    : m === "deliv_qty"
+                    ? "Delivery Qty"
+                    : "Delivery %"}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="mr-1 font-mono text-[10px] uppercase text-muted">Window:</span>
+              {(["all", "w1", "30d", "90d", "180d", "252d"] as SessionWindow[]).map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => setSessionWindow(w)}
+                  className={`border px-1.5 py-0.5 font-mono text-[10px] uppercase ${
+                    sessionWindow === w ? "border-teal bg-band font-medium text-teal" : "border-hairline bg-paper text-muted hover:text-ink"
+                  }`}
+                >
+                  {w === "all" ? "All" : w}
+                </button>
+              ))}
+            </div>
           </div>
         }
       >
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             {mode === "indexed" ? (
-              <LineChart data={daily_series}>
+              <LineChart data={filteredSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                 <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} />
@@ -276,7 +305,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
                 <Line type="monotone" dataKey="sector_idx_100" name={header.sector_index_name} stroke="#315B48" strokeDasharray="2 2" strokeWidth={1.6} dot={false} />
               </LineChart>
             ) : mode === "price" ? (
-              <LineChart data={daily_series}>
+              <LineChart data={filteredSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                 <XAxis dataKey="trade_date" tick={{ fontSize: 10, fill: "#747B75" }} minTickGap={40} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} />
@@ -284,7 +313,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
                 <Line type="monotone" dataKey="close_adj" name="Adjusted Close (₹)" stroke="#145C59" strokeWidth={2} dot={false} />
               </LineChart>
             ) : mode === "return" || mode === "deliv_pct" ? (
-              <BarChart data={daily_series}>
+              <BarChart data={filteredSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                 <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} unit="%" />
@@ -296,7 +325,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
                 />
               </BarChart>
             ) : (
-              <BarChart data={daily_series}>
+              <BarChart data={filteredSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7E1" />
                 <XAxis dataKey="session_idx" tick={{ fontSize: 11, fill: "#747B75" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#747B75" }} />
@@ -318,7 +347,7 @@ export default function CompanyResearchPage({ params }: { params: Promise<{ symb
           <h2 className="border-b border-hairline pb-2 font-serif text-base font-semibold text-teal">
             Section D — Aftermarket Returns &amp; Liquidity Profile
           </h2>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
+          <div className="mt-3 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
             <RowKV k="Listing Open-to-Close" v={formatPct(sm.listing_open_to_close_pct as number)} />
             <RowKV k="Listing Issue-to-Close" v={formatPct(sm.listing_issue_to_close_pct as number)} />
             <RowKV k="5-Session Return" v={formatPct(sm.ret_5_pct as number)} />
